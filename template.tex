@@ -1,0 +1,83 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% redefine int to be display style
+\NewCommandCopy{\originalint}{\int}
+\renewcommand{\int}[0]{\displaystyle\originalint}
+
+% define lcm
+\DeclareMathOperator{\lcm}{\text{НОК}}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{\text{НОД}}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% arg
+\DeclareMathOperator\Arg{Arg}
+
+% ker
+\DeclareMathOperator\Ker{Ker}
+
+% im
+\DeclareMathOperator\im{Im}
+
+% ord
+\DeclareMathOperator\ord{ord}
+
+% Aut
+\DeclareMathOperator\Aut{Aut}
+
+% Indicator
+\DeclareMathOperator\I{\textbf{1}}
+
+\begin{document}
+\maketitle
+
+
+
+\end{document}
+

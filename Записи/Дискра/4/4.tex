@@ -1,0 +1,100 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+\begin{document}
+\maketitle
+
+\(\mathbb{N}=\{0, 1, 2, 3, 4, \dots\}\)\\
+\(1=S(0)\) - следующий за 0.\\
+\(2=S(1)=S(S(0))\)\\
+\(3=S(S(S(0)))\sim S : S : S : []\)\\
+\([]\sim 0\)\\
+\(S : []\sim 1\)\\
+\(S : S : []\sim 2\)\\
+\(\vdots\)\\
+Натуральные числа \(\sim\) списки оинаковых элементов.
+
+\section{Принцип (аксиома) математической индукции (ПМИ).}
+\(\forall \phi : (\phi(0) \land \forall n (\phi(n)\to \phi(n + 1)))\to \forall n\ \phi(n)\)\\\\
+
+\textbf{Пример.}
+Докажем \(\forall n\ 2^n > n\):
+\begin{itemize}
+    \item[База: ]\(\phi(0)=2^0>0=1>0\) - ист.
+    \item[Шаг: ] дано: \(n\), \(\phi(n)=2^n>n\); хотим: \(\phi(n + 1)=2^{n+1}>n+1\)\\
+        \(2^{n+1}=2\cdot 2^n>2n=n+n\)\\
+        Случай 1: \(n\ge 1\). Тогда \(2^{n+1}>n+n\ge n + 1\).\\
+        Случай 2: \(n=0\). Тогда \(n+1=1\) и \(2^1>1=2>1\).\\
+\end{itemize}
+Т.к. база и шаг истинны для нашего \(\phi\), то по ПМИ, \(\forall n\ \phi(n)\).
+\pagebreak
+
+\textbf{Принцип наименьшего числа.}\\
+\(\forall \phi : \exists n\ \phi(n)\to \exists n\ (\phi(n)\land \substack{\forall m (m < n\to \neg \phi(m))\\\text{или}\\ \forall m < n\ \neg \phi(m)})\)
+
+\textbf{Принцип сильной математической индукции.}\\
+\(\forall \phi : (\phi(0) \land \forall n (\forall m \le n\ \phi(ь)\to \phi(n + 1)))\to (\forall n: \phi(n))\)\\
+То же самое, что (!):\\
+\(Prog(\phi)=\forall n (\forall m < n\ \phi(m)\to \phi(n))\)\\
+\(\forall \phi : Prog(\phi)\to \forall n\ \phi(n)\)\\
+\(Prog(\phi)\to \phi(0)\)\\\\
+
+Пусть \(a\in \mathbb{R},\ a+\frac{1}{a}\in \mathbb{Z}\)\\
+Тогда \(\forall n\ a^n+\frac{1}{a^n}\in\mathbb{Z}\)\\
+Докажем с помощью ПСМИ:\\
+Дано \(n\), \(\forall n < m (a^m+\frac{1}{a^m}\in \mathbb{Z})\)
+\((a^n+\frac{1}{a^n})(a+\frac{1}{a})=a^{n+1}+\frac{1}{a^{n-1}}+a^{n-1}+\frac{1}{a^{n+1}}\),\\
+
+Лемма: Пусть \(a\in \mathbb{R}\) и \(a + \frac{1}{a}\in \mathbb{Z}\). Тогда:\\
+\(\forall n ((a^n+\frac{1}{a^n}\in\mathbb{Z} \land a^{n+1}+\frac{1}{a^{n+1}}\in\mathbb{Z}))\to a^{n+2}+\frac{1}{a^{n+2}}\in\mathbb{Z}\)\\
+\((a^{n+1}+\frac{1}{a^{n+1}})(a+\frac{1}{a})=(a^{n+2}+\frac{1}{a^{n+2}})+(a^{n}+\frac{1}{a^{n}}) \implies a^{n}+\frac{1}{a^{n}}\in\mathbb{Z}\)\\
+
+Случай 1: \(n \ge 2\), тогда \(n - 1<n, n - 2<n\in\mathbb{Z}\).\\
+По предположению индукции \(\begin{cases}
+    a^{n-1}+\frac{1}{2^{n-1}}\in\mathbb{Z},\\
+    a^{n-2}+\frac{1}{2^{n-2}}\in\mathbb{Z}
+\end{cases}\stackrel{\text{по лемме}}{\implies} a^{n}+\frac{1}{a^{n}}\)
+
+\end{document}
+

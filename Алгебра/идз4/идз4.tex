@@ -1,0 +1,447 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% redefine int to be display style
+\NewCommandCopy{\originalint}{\int}
+\renewcommand{\int}[0]{\displaystyle\originalint}
+
+% define lcm
+\DeclareMathOperator{\lcm}{\text{НОК}}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{\text{НОД}}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% arg
+\DeclareMathOperator\Arg{Arg}
+
+% ker
+\DeclareMathOperator\Ker{Ker}
+
+% im
+\DeclareMathOperator\im{Im}
+
+% ord
+\DeclareMathOperator\ord{ord}
+
+% Aut
+\DeclareMathOperator\Aut{Aut}
+
+% Indicator
+\DeclareMathOperator\I{\textbf{1}}
+
+\begin{document}
+\maketitle
+
+\textbf{1.} Чтобы найти матрицу отображения или выяснить, что его не существует, решу систему уравнений \(Xa_1=b_1, \dots, Xa_4=b_4\), или, эквивалентно,\\
+\(X\begin{pmatrix}
+    a_1 & a_2 & a_3 & a_4
+\end{pmatrix}=\begin{pmatrix}
+    b_1 & b_2 & b_3 & b_4
+\end{pmatrix}\).\\
+\(\iff \begin{pmatrix}
+    a_1 & a_2 & a_3 & a_4
+\end{pmatrix}^TX^T=\begin{pmatrix}
+    b_1 & b_2 & b_3 & b_4
+\end{pmatrix}^T\).\\
+Применю метод Гаусса.\\
+\(\begin{pmatrix}[ccc|cccc]
+    2 & -4 & -4 & -18 & -12 & 12 & 6 \\
+    -5 & 4 & -2 & -9 & -6 & 6 & 3 \\
+    3 & -3 & 3  & 9 & 6 & -6 & -3 \\
+    2 & -5 & -3 & -18 & -12 & 12 & 6 \\
+\end{pmatrix}\sim \begin{pmatrix}[ccc|cccc]
+    1 & 0 & 0 & 3 & 2 & -2 & -1 \\
+    0 & 1 & 0 & 3 & 2 & -2 & -1 \\
+    0 & 0 & 1 & 3 & 2 & -2 & -1 \\
+    0 & 0 & 0 & 0 & 0 & 0 & 0
+\end{pmatrix}\)\\
+Значит, матрица отображения существует:\\ \(X=\begin{pmatrix}
+    3 & 3 & 3 \\
+    2 & 2 & 2 \\
+    -2 & -2 & -2 \\
+    -1 & -1 & -1
+\end{pmatrix}\)\\
+\(\im X = L\left(\begin{pmatrix}3\\2\\-2 \\-1\end{pmatrix}, \begin{pmatrix}3\\2\\-2 \\-1\end{pmatrix}, \begin{pmatrix}3\\2\\-2 \\-1\end{pmatrix}\right)=L\left(\begin{pmatrix}3\\2\\-2 \\-1\end{pmatrix}\right)\)\\
+Очевидно, \(\dim\im X = 1\)\\
+Следовательно, \(\dim\Ker X = 4-1 = 3\)
+
+\parskip=15pt
+\textbf{2.} Воспользуюсь симметричным методом Гаусса, параллельно строя матрицу перехода к новому базису (матрица перехода строится выполнением обратных преобразований над столбцами, но заменив в них столбец \(i\) на строку \(n-i+1\))\\
+\(\begin{pmatrix}
+    17 & -15 & 11 \\
+    -15 & 50 & 5 \\
+    11 & 5 & 13
+\end{pmatrix}\sim\begin{pmatrix}
+    1 & 0 & 0 \\
+    0 & 1 & 0 \\
+    0 & 0 & 0
+\end{pmatrix}\), матрица перехода: \(\begin{pmatrix}
+    \sqrt{17} & -\frac{15}{\sqrt{17}} & \frac{11}{\sqrt{17}} \\
+    0 & \frac{25}{\sqrt{17}} & \frac{10}{\sqrt{17}} \\
+    0 & 0 & 1
+\end{pmatrix}\)\\
+Нормальная форма: \(Q_1'(x)=x_1^2+x_2^2\)\\
+Ранг: 2\\
+Индексы инерции: \(n_+=2, n_-=0, n_0=1\)\\
+Не является знакоопределенной. Положительно полуопределена.\\
+В соответсвии с законом инерции, базиса, в котором эта квадратичная форма совпадает с \(Q_2\), быть не может.
+
+\pagebreak
+\textbf{3.} \(x + yi=\begin{pmatrix}
+    x \\ y
+\end{pmatrix}\)\\
+\(\begin{pmatrix}
+    3 & -2 \\
+    3 & -1
+\end{pmatrix}\begin{pmatrix}
+    x \\ y
+\end{pmatrix}=\begin{pmatrix}
+    3x-2y \\
+    3x-y
+\end{pmatrix}=(3x-2y)+(3x-y)i\)\\
+Хар. многочлен \(\chi(\lambda)=\begin{vmatrix}
+    3-\lambda & -2 \\
+    3 & -1-\lambda
+\end{vmatrix}=\lambda^2-2\lambda+3\) - нет действительных корней.\\
+Тогда \(\text{Spec}(A)=\varnothing\), и оператор нельзя диагонализовать (такого базиса нет).
+
+\parskip=15pt
+\textbf{4.} Пусть вектор \(\begin{pmatrix}
+    x \\ y \\ z
+\end{pmatrix}\) в \(\mathbb{R}^3\) означает \(x\) здоровых, \(y\) больных легкой формой заболевания, \(z\) больных тяжелой формой. Тогда переход от одного дня к следующему выражается так:\\
+\(f\left(\begin{pmatrix}x\\y\\z\end{pmatrix}\right)=\begin{pmatrix}0.6x+0.13y+0.21z\\0.74y+0.3x+0.33z\\0.46z+0.1x+0.13y\end{pmatrix}\)\\
+Т.е. является линейным оператором со следующей матрицей:\\
+\(A=\begin{pmatrix}
+    0.6 & 0.13 & 0.21 \\
+    0.3 & 0.74 & 0.33 \\
+    0.1 & 0.13 & 0.46
+\end{pmatrix}\)\\
+Хар. многочлен: \(\chi(x)=\begin{vmatrix}
+    0.6-\lambda & 0.13 & 0.21 \\
+    0.3 & 0.74-\lambda & 0.33 \\
+    0.1 & 0.13 & 0.46-\lambda
+\end{vmatrix}=\\
+-\lambda^3 + 1.8\lambda^2 - 0.9575\lambda + 0.1575\)\\
+Корни многочлена или же \(\text{Spec}(A)=\{1, 0.35, 0.45\}\)\\
+\(\Ker(A - 1)=\Ker\begin{pmatrix}
+    -0.4 & 0.13 & 0.21 \\
+    0.3 & -0.26 & 0.33 \\
+    0.1 & 0.13 & -0.54
+\end{pmatrix}=L\left(\begin{pmatrix}1\\2\\\frac{2}{3}\end{pmatrix}\right)\)\\
+\(\Ker(A - 0.35)=\Ker\begin{pmatrix}
+    0.25 & 0.13 & 0.21 \\
+    0.3 & 0.39 & 0.33 \\
+    0.1 & 0.13 & 0.11
+\end{pmatrix}=L\left(\begin{pmatrix}1\\0.5\\-1.5\end{pmatrix}\right)\)\\
+\(\Ker(A - 0.45)=\Ker\begin{pmatrix}
+    0.15 & 0.13 & 0.21 \\
+    0.3 & 0.29 & 0.33 \\
+    0.1 & 0.13 & 0.01
+\end{pmatrix}=L\left(\begin{pmatrix}1\\-0.75\\-0.25\end{pmatrix}\right)\)\\
+Тогда спектральное разложение \(A\):\\
+\(A=\begin{pmatrix}
+    1 & 1 & 1 \\
+    2 & 0.5 & -0.75 \\
+    \frac{2}{3} & -1.5 & -0.25
+\end{pmatrix}\begin{pmatrix}
+    1 & 0 & 0 \\
+    0 & 0.35 & 0 \\
+    0 & 0 & 0.45
+\end{pmatrix}\begin{pmatrix}
+    1 & 1 & 1 \\
+    2 & 0.5 & -0.75 \\
+    \frac{2}{3} & -1.5 & -0.25
+\end{pmatrix}^{-1}=\\
+=\begin{pmatrix}
+    1 & 1 & 1 \\
+    2 & 0.5 & -0.75 \\
+    \frac{2}{3} & -1.5 & -0.25
+\end{pmatrix}\begin{pmatrix}
+    1 & 0 & 0 \\
+    0 & 0.35 & 0 \\
+    0 & 0 & 0.45
+\end{pmatrix}\begin{pmatrix}
+    \frac{3}{11} & \frac{3}{11} & \frac{3}{11} \\
+    0 & 0.2 & -0.6 \\
+    \frac{8}{11} & -\frac{26}{55} & \frac{18}{55}
+\end{pmatrix}\)\\
+\(A^n=
+\begin{pmatrix}
+    1 & 1 & 1 \\
+    2 & 0.5 & -0.75 \\
+    \frac{2}{3} & -1.5 & -0.25
+\end{pmatrix}\begin{pmatrix}
+    1 & 0 & 0 \\
+    0 & 0.35^n & 0 \\
+    0 & 0 & 0.45^n
+\end{pmatrix}\begin{pmatrix}
+    \frac{3}{11} & \frac{3}{11} & \frac{3}{11} \\
+    0 & 0.2 & -0.6 \\
+    \frac{8}{11} & -\frac{26}{55} & \frac{18}{55}
+\end{pmatrix}\)\\
+\(\lim_{n\to\infty}A^n=\begin{pmatrix}
+    1 & 1 & 1 \\
+    2 & 0.5 & -0.75 \\
+    \frac{2}{3} & -1.5 & -0.25
+\end{pmatrix}\begin{pmatrix}
+    1 & 0 & 0 \\
+    0 & 0 & 0 \\
+    0 & 0 & 0
+\end{pmatrix}\begin{pmatrix}
+    \frac{3}{11} & \frac{3}{11} & \frac{3}{11} \\
+    0 & 0.2 & -0.6 \\
+    \frac{8}{11} & -\frac{26}{55} & \frac{18}{55}
+\end{pmatrix}=\)\\
+\(=\frac{1}{11}\begin{pmatrix}
+    3 & 3 & 3 \\
+    6 & 6 & 6 \\
+    2 & 2 & 2
+\end{pmatrix}\)\\
+\(\frac{1}{11}\begin{pmatrix}
+    3 & 3 & 3 \\
+    6 & 6 & 6 \\
+    2 & 2 & 2
+\end{pmatrix}\begin{pmatrix}
+    4138 \\ 3061 \\ 2789
+\end{pmatrix}=\begin{pmatrix}
+    2724 \\ 5448 \\ 1816
+\end{pmatrix}\)\\
+Значит, со временем количество здоровых людей будет стремиться к 2724, количество больных легкой формой - к 5448, количество больных тяжелой формой - к 1816
+
+\parskip=15pt
+\textbf{5.} Построю ортонорминованный базис из столбцов при помощи процесса Грама-Шмидта:\\
+\(\text{ОНБ} = \left\{\begin{pmatrix}
+    1/2 \\ 1/2 \\ 1/2 \\ 1/2
+\end{pmatrix},
+\begin{pmatrix}
+    1/2 \\ 1/2 \\ -1/2 \\ -1/2
+\end{pmatrix},
+\begin{pmatrix}
+    -1/2 \\ 1/2 \\ 1/2 \\ -1/2
+\end{pmatrix},
+\begin{pmatrix}
+    -1/2 \\ 1/2 \\ -1/2 \\ 1/2
+\end{pmatrix}\right\}\)\\
+\(Q=\begin{pmatrix}
+    1/2 & 1/2 & -1/2 & -1/2 \\
+    1/2 & 1/2 & 1/2 & 1/2 \\
+    1/2 & -1/2 & 1/2 & -1/2 \\
+    1/2 & -1/2 & -1/2 & -1/2 \\
+\end{pmatrix}\)\\
+\(R=Q^{-1}A=Q^TA=\begin{pmatrix}
+    2 & 18 & 10 & 12 \\
+    0 & 14 & 8 & 18 \\
+    0 & 0 & 12 & -18 \\
+    0 & 0 & 0 & 10
+\end{pmatrix}\)
+
+\pagebreak
+\textbf{6.} Найду расстояние как длину ортогонального компонента \(x_1-x_2\) по отношению к \(L(v_1, v_2, w)\).
+
+Очевидно, \(\alpha_1v_1+\alpha_2v_2+\alpha_3w=0\) влечет \(\alpha_1=0\), ведь \((v_1)_{22}\) - единственный ненулевой элемент на этой позиции.
+Аналогично, из этого следует, что \(\alpha_2=0\) и, наконец, \(\alpha_3=0\). То есть эти векторы ЛНЗ.\\
+\(\left(\begin{pmatrix}
+    a & b \\
+    c & d
+\end{pmatrix}, \begin{pmatrix}
+    a' & b' \\
+    c' & d'
+\end{pmatrix}\right)_F=Tr\left(\begin{pmatrix}
+    a & c \\
+    b & d
+\end{pmatrix}\begin{pmatrix}
+    a' & b' \\
+    c' & d'
+\end{pmatrix}\right)=Tr\left(\begin{pmatrix}
+    aa'+cc' & \dots \\
+    \dots & bb'+dd'
+\end{pmatrix}\right)=\\
+=aa'+bb'+cc'+dd'\)\\
+Преобразую систему векторов \(\{v_1, v_2, w\}\) в удобную ортогональную вручную (не изменяя линейной оболочки).\\
+\(\left\{\begin{pmatrix}
+    2 & -1 \\
+    -2 & -2
+\end{pmatrix}, \begin{pmatrix}
+    1 & -2 \\
+    1 & 0
+\end{pmatrix}, \begin{pmatrix}
+    0 & -1 \\
+    0 & 0
+\end{pmatrix}\right\} \sim \left\{\begin{pmatrix}
+    -1 & 0 \\
+    1 & 1
+\end{pmatrix}, \begin{pmatrix}
+    1 & 0 \\
+    1 & 0
+\end{pmatrix}, \begin{pmatrix}
+    0 & 1 \\
+    0 & 0
+\end{pmatrix}\right\}\)\\
+Легко заметить, что пространство \(V\) четырехмерное, и дополнить эту систему до ортогонального базиса \(V\) можно вектором \(\begin{pmatrix}
+    1 & 0 \\
+    -1 & 2
+\end{pmatrix}\).\\
+Тогда разложим \(x_1-x_2=\begin{pmatrix}
+    0 & 4 \\
+    0 & 1
+\end{pmatrix}=\frac{1}{3}\begin{pmatrix}
+    -1 & 0 \\
+    1 & 1
+\end{pmatrix} + \frac{1}{3}\begin{pmatrix}
+    1 & 0 \\
+    -1 & 2
+\end{pmatrix} + 4\begin{pmatrix}
+    0 & 1 \\
+    0 & 0
+\end{pmatrix}\)\\
+Из этого следует, что ортогональная компонента равна \(\frac{1}{3}\begin{pmatrix}
+    1 & 0 \\
+    -1 & 2
+\end{pmatrix}=\begin{pmatrix}
+    1/3 & 0 \\
+    -1/3 & 2/3
+\end{pmatrix}\)\\
+Длина: \(\sqrt{\left(\begin{pmatrix}
+    1/3 & 0 \\
+    -1/3 & 2/3
+\end{pmatrix}, \begin{pmatrix}
+    1/3 & 0 \\
+    -1/3 & 2/3
+\end{pmatrix}\right)_F}=\sqrt{1/9+1/9+4/9}=\sqrt{6}/3\)\\
+Это и есть расстояние.
+
+\parskip=15pt
+\textbf{8.} \(\det(A - \lambda)=-\lambda^3 - 3\lambda^2 + 7200\lambda - 228096=(\lambda+99)(\lambda-48)^2\)\\
+\(Ker(A+99)=L\left(\begin{pmatrix}
+    1 \\ 2/3 \\ -2
+\end{pmatrix}\right)\)\\
+\(Ker(A-48)=L\left(\begin{pmatrix}
+    1 \\ 0 \\ 1/2
+\end{pmatrix}, \begin{pmatrix}
+    0 \\ 1 \\ 1/3
+\end{pmatrix}\right)=L\left(\begin{pmatrix}
+    1 \\ -3/20 \\ 9/20
+\end{pmatrix}, \begin{pmatrix}
+    0 \\ 1 \\ 1/3
+\end{pmatrix}\right)\)\\
+\(T=\begin{pmatrix}
+    1 & 1 & 0 \\
+    2/3 & -3/20 & 1 \\
+    -2 & 9/20 & 1/3
+\end{pmatrix}\)\\
+\(T^{-1}AT = \begin{pmatrix}
+    -99 & 0 & 0 \\
+    0 & 48 & 0 \\
+    0 & 0 & 48
+\end{pmatrix}\)
+
+\parskip=15pt
+\textbf{9.} \(AA^T=\begin{pmatrix}
+    116 & 84 \\
+    84 & 116
+\end{pmatrix}\)\\
+\(\chi(\lambda)=\lambda^2 - 232\lambda + 6400=(x-200)(x-32)\)\\
+Наибольшее собственное значение - 200.\\
+\(\sigma_1=\sqrt{200}=10\sqrt{2}\)\\
+\(\Ker(AA^T-200)=L\left(\begin{pmatrix}
+    1 \\ 1
+\end{pmatrix}\right)=L\left(\begin{pmatrix}
+    \sqrt{2}/2 \\ \sqrt{2}/2
+\end{pmatrix}\right)\)\\
+\(u_1=\begin{pmatrix}
+    \sqrt{2}/2\\
+    \sqrt{2}/2
+\end{pmatrix}\\\)
+\(v_1=\frac{1}{\sigma_1}A^Tu_1=\begin{pmatrix}
+    1/2 \\
+    1/2  \\
+    -1/2  \\
+    -1/2 \\
+\end{pmatrix}\)\\
+Приближение: \(u_1\sigma_1v_1^T=\begin{pmatrix}
+    5 & 5 & -5 & -5 \\
+    5 & 5 & -5 & -5
+\end{pmatrix}\)\\
+Погрешность: \(\sqrt{\sigma_2^2}=\sigma_2=\sqrt{32}=4\sqrt{2}\)
+
+\parskip=15pt
+\textbf{10.а)}\\
+\(\begin{aligned}
+    &-16x^2 + 96x &&+ y^2 - 6y &- 151 = 0 \\
+    &-16(x^2 - 6x) &&+ (y^2 - 6y) &- 151 = 0 \\
+    &-16(x - 3)^2 + 16 \cdot 9 &&+ (y - 3)^2 - 9 &- 151 = 0 \\
+    &-16(x - 3)^2 &&+ (y - 3)^2 &- 16 = 0 \\
+    &\frac{(y - 3)^2}{4^2} &&-\frac{(x - 3)^2}{1^2} &= 1
+\end{aligned}
+\)\\
+Это гипербола, делит пространство на 2 части.
+
+\parskip=15pt
+\textbf{10.б)}\\
+\(\begin{aligned}
+    &-x^2 - 4x &&+ y^2 - 8y &- 2z +18 &= 0 \\
+    &-(x^2 + 4x) &&+ (y^2 - 8y) &- 2(z - 9) &= 0 \\
+    &-(x+4)^2+4 &&+ (y-4)^2-16 &- 2(z - 9) &= 0 \\
+    &\frac{(y-4)^2}{2} &&- \frac{(x+2)^2}{2} &= (z - 3) &\\
+\end{aligned}\)\\
+Это гиперболический параболоид, делит пространство на 2 части.
+
+\pagebreak
+\textbf{10.в)}\\
+\(\begin{aligned}
+    & 4x^2 + 32x &&+ 36y^2 + 144y &&- 9z^2 + 72z &+ 208 &= 0 \\
+    & 4(x^2 + 8x) &&+ 36(y^2 + 4y) &&- 9(z^2 - 8z) &+ 208 &= 0 \\
+    & 4(x + 4)^2-64 &&+ 36(y+2)^2-144 &&- 9(z - 4)^2 + 144 &+ 208 &= 0 \\
+    & 4(x + 4)^2 &&+ 36(y+2)^2 &&- 9(z - 4)^2 &= -144 \\
+    & \frac{(x + 4)^2}{36} &&+ \frac{(y+2)^2}{4} &&-\frac{(z - 4)^2}{16} &= -1 \\
+\end{aligned}\)\\
+Это двухполосный гиперболоид, делит пространство на 3 части.
+
+\end{document}
+
+

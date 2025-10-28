@@ -1,0 +1,69 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[left=5cm, right=5cm]{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+\begin{document}
+\maketitle
+
+\[ed \equiv 1 \pmod{N + \delta} \implies\]
+\[ed - k(N + \delta) = 1 \implies\]
+\[ed = 1 + k(N + \delta) \implies\]
+\[d = \frac{1}{e} + \frac{k(N + \delta)}{e} \implies\]
+\[\frac{d}{N} = \frac{1}{eN} + \frac{k(1 + \frac{\delta}{N})}{e} \implies\]
+\[\frac{d}{N} = \frac{1}{eN} + \frac{k}{e} + \frac{k\delta}{eN} \implies\]
+\[\frac{d}{N} - \frac{k}{e} = \frac{1}{eN} + \frac{k\delta}{eN}\]
+Тут \(\frac{d}{N}\) - это известная дробь с большим знаменателем, а \(\frac{k}{e}\) - неизвестная дробь с маленьким знаменателем.
+Разница между ними:
+\[\frac{1}{eN} + \frac{k\delta}{eN} \sim \frac{1}{e^6} + \frac{e^{3.5}}{e^6}\]
+\[\frac{1}{e^6} + \frac{e^{3.5}}{e^6} \sim \frac{1}{e^{2.5}}\]
+\[\frac{1}{e^{2.5}} < \frac{1}{2e^2}\]
+По теореме Лежандра это значит, что \(\frac{k}{e}\) будет среди конвергентов для \(\frac{d}{N}\).\\
+Теорема Лежандра о диофантовых приближениях:\\
+Любая несократимая дробь вида \(\frac{a}{b}\) будет конвергентом для \(x\), если \(\left|x-\frac{a}{b}\right|<\frac{1}{2b^2}\)
+
+\end{document}
+

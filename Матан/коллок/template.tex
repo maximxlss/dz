@@ -1,0 +1,126 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% redefine int to be display style
+\NewCommandCopy{\originalint}{\int}
+\renewcommand{\int}[0]{\displaystyle\originalint}
+
+% define lcm
+\DeclareMathOperator{\lcm}{\text{НОК}}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{\text{НОД}}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% arg
+\DeclareMathOperator\Arg{Arg}
+
+% ker
+\DeclareMathOperator\Ker{Ker}
+
+% im
+\DeclareMathOperator\im{Im}
+
+% ord
+\DeclareMathOperator\ord{ord}
+
+% Aut
+\DeclareMathOperator\Aut{Aut}
+
+% Indicator
+\DeclareMathOperator\I{\textbf{1}}
+
+\begin{document}
+\maketitle
+
+\textbf{1.}
+Коши: \(\lim_{x\to a}{f(x)}=A \iff \forall\eps>0\ \exists\delta>0\ \forall x\in \dot{U}_{\delta}(a) : f(x)\in U_{\eps}(A)\)\\
+Гейне: \(\lim_{x\to a}{f(x)}=A \iff \forall \{x_i\}_{i=1}^\infty, \lim_{i\to\infty}{x_i}=a, x_i\ne a : \lim_{i\to\infty}{f(x_i)}=A\)\\
+Коши \(\implies\) Гейне: \(\square\)\\
+let \(\{x_i\}_{i=1}^\infty, \lim_{i\to\infty}{x_i}=a\ (1), x_i\ne a\ (2)\)\\
+let \(\eps > 0\)\\
+let \(\delta = \delta(\eps)\) по Коши\\
+\((1)\) \(\implies \exists N\ \forall i > N : x_i\in U_\delta(a)\)\\
+\(\land(2)\) \(\implies \forall i > N : x_i\in \dot{U}_\delta(a)\)\\
+\(\land \text{ Коши}\) \(\implies \exists N\ \forall i > N : f(x_i)\in \dot{U}_\eps(A)\)\\
+\(\implies \lim_{i\to\infty}f(x_i)=A\) \(\blacksquare\)\\
+Гейне \(\implies\) Коши: \(\square\)\\
+Эквивалентно не Коши \(\implies\) не Гейне:\\
+Не Коши: \(\exists\eps > 0\ \forall\delta > 0\ \exists x\in \dot{U_\delta}(a) : f(x)\notin U_\eps(A)\)\\
+let \(\{x_i\}_{i=1}^\infty, x_i=x(\delta=\frac{1}{i}), x_i\in \dot{U}_{\frac{1}{i}}(a), f(x_i)\notin U_\eps(A)\)\\
+\(\implies \lim_{i\to\infty}{x_i}=a\), но \(f(x_i)\notin U_\eps(A)\), так что \(\lim_{i\to\infty}{f(x_i)}\ne A\) \(\blacksquare\)
+
+\textbf{3.} \(\lim_{x\to b}g(x)=B\) \((1)\)\\
+\(\exists\eps_0>0\ \forall x\in \dot{U}_{\eps_0}(b): g(x)\ne B\) \((2)\)\\
+\(\lim_{x\to B}f(x)=A\) \((3)\)\\
+\(\implies \lim_{x\to b}f(g(x))=A\)\\
+\(\square\) \\
+let \(\eps > 0\)\\
+let \(\eps_1, \forall x\in \dot{U}_{\eps_1}(B) : f(x)\in U_{\eps}(A)\) по \((3)\)\\
+let \(\eps_2 = \min\{\eps_0, \eps_1\}\)\\
+let \(\eps_3, \forall x\in \dot{U}_{\eps_3}(b) : g(x)\in U_{\eps_2}(B)\) по \((1)\)\\
+Так как \((2)\) и \(\eps_3\le\eps_0\) то \(\forall x\in \dot{U}_{\eps_3}(b): g(x)\ne B\)\\
+Значит, \(\forall x\in \dot{U}_{\eps_3}(b) : g(x)\in \dot{U}_{\eps_2}(B)\)\\
+Так как \(\eps_1 \ge \eps_2\), то \(\forall x\in \dot{U}_{\eps_3}(b) : g(x)\in \dot{U}_{\eps_1}(B)\)\\
+А значит \(\forall x\in \dot{U}_{\eps_4}(b) : f(g(x))\in U_{\eps}(A)\) \(\blacksquare\)\\
+
+\pagebreak
+
+Условия:\\
+1. \(f(x)\) непрерывна на \([a;b]\)\\
+2. \(f(x)\) дифференцируема на \((a;b)\)\\
+
+Теорема Ролля:\\
+\(f(a)=f(b) \implies \exists\zeta\in(a;b) : f'(\zeta)=0\)\\
+\(\square\) Если \(f(x)=\text{const}\) на \([a;b]\), то \(\forall x\in(a;b) : f'(x)=0\)\\
+Если \(f(x)\ne\text{const} \)
+
+
+
+
+\end{document}
+

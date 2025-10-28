@@ -1,0 +1,67 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+\begin{document}
+\maketitle
+
+\textbf{1.a.} \(4^n>\frac{1}{2}n^4\)\\
+\(1+\frac{1^2}{4}+\frac{2^2}{4^2}+\dots+\frac{n^2}{4^n}<1+\frac{2\cdot1^2}{1^4}+\frac{2\cdot2^2}{2^4}+\dots+\frac{2\cdot n^2}{n^4}\)\\
+\(1+\frac{2\cdot1^2}{1^4}+\frac{2\cdot2^2}{2^4}+\dots+\frac{2\cdot n^2}{n^4}=1+2(\frac{1}{1^2}+\frac{1}{2^2}+\dots+\frac{1}{n^2})\) - сходится.\\
+Таким образом, б\`oльшая \(\{x_n\}\) тоже сходится.
+
+\textbf{3   .} Пусть последовательность монотонно убывает. Тогда у сходящейся подпоследоватльности есть нижний предел, назовем его \(C\). Любой элемент (пусть \(x_i\)) изначальной последовательности стоит перед некоторым элементом подпоследоватльности (иначе перед ним есть последний элемент подпоследоватльности, которого не существует), пусть \(x_j\).\\
+\(С < x_j < x_{j - 1} < \dots < x_{i + 1} < x_{i} \implies x_i > C\), т.е. этот нижний предел является еще и нижним пределом изначальной последоватльности, т.е. она ограничена. Тогда по теореме Вейерштрасса изначальная последовательность сходится.\\
+Для монотонного возрастания аналогично.
+
+
+
+
+
+\end{document}
+

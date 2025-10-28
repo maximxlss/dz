@@ -1,0 +1,76 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+\begin{document}
+\maketitle
+
+\textbf{1.} \(99^{1000} \equiv (-1)^{1000} \equiv 1 \pmod{100}\)\\
+Значит, последние две цифры \(99^{1000}\) есть \(01\).
+
+\textbf{2.} \(a^3-b^3=(a-b)(a^2+ab+b^2)\) - делится на \(a - b\), поэтому \(a^3\equiv b^3 \pmod{a - b}\)
+
+\textbf{3.} \(\begin{cases}
+    11 | 4(5m + 3n) \\
+    11 | -11m \\
+    11 | -11n
+\end{cases} \implies 11|4(5m + 3n) - 11m - 11n = 9m + n\)
+
+\textbf{5.a.} \(x\in[-M;M-1] \implies x + M\in[0;2M-1] \implies \text{остаток}(x + M, 2M)=x + M\)\\
+\(\implies \text{остаток}(x + M, 2M) - M = x\)
+
+\textbf{5.б} \(I(x)=\text{остаток}(x + M, 2M) - M\equiv x + M - M\equiv x \pmod{2M}\)\\
+Пусть \(x_1\equiv x_2 \pmod{2M}\). Тогда \(x_1+M\equiv x_2+M \pmod{2M} \\\implies \text{остаток}(x_1 + M, 2M)=\text{остаток}(x_2 + M, 2M)\)\\
+\(\implies I(x_1)=I(x_2)\)\\
+\(I(x)+I(y)\equiv x+y \pmod{2M} \implies I(I(x)+I(y))= I(x+y)\)
+
+\textbf{5.в} Пользуясь суждениями из 5.б\\
+\(I(x)\cdot I(y) \equiv xy \pmod{2M} \implies I(I(x)\cdot I(y)) = I(xy)\)
+
+\end{document}
+

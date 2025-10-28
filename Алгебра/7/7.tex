@@ -1,0 +1,89 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+\begin{document}
+\maketitle
+
+\textbf{1.} \(\begin{pmatrix}
+    5 & 2 & -3 & 1 \\
+    \lambda & 1 & -4 & 3 \\
+    4 & 3 & -1 & -2 \\
+\end{pmatrix}\sim\begin{pmatrix}
+    2 & -3 & 1 & 5 \\
+    3 & -1 & -2 & 4 \\
+    1 & -4 & 3 & \lambda \\
+\end{pmatrix}\sim\begin{pmatrix}
+    1 & -1.5 & 0.5 & 2.5 \\
+    0 & 3.5 & -3.5 & -3.5 \\
+    0 & -2.5 & 2.5 & \lambda-2.5 \\
+\end{pmatrix}\\
+\sim\begin{pmatrix}
+    1 & -1.5 & 0.5 & 2.5 \\
+    0 & 1 & -1 & -1 \\
+    0 & 0 & 0 & \lambda-5 \\
+\end{pmatrix}\)\\
+Если \(\lambda = 5\), то последняя строка из нулей и ранг равен 2.\\
+Иначе ранг равен 3.\\
+
+\textbf{2.} По определению существует набор коэффициентов \((\lambda_1,\dots,\lambda_k)\) такой, что \(\exists \lambda_i \ne 0\),
+но \(\lambda_1A_1+\dots+\lambda_kA_k=0\).\\
+Дадим столбцам \(A_{k+1},\dots,A_m\) коэффициенты, равные 0. Линейная комбинация не изменится и останется равной 0, а среди коэффициентов останется тот же не равный нулю.\\
+Т.е. эти столбцы тоже линейно зависимы.
+
+\textbf{3.} Предположим, что столбцы станут линейно зависимыми. Тогда существуют не все нулевые коэффициенты линейной комбинации \(\lambda_1(10v_1)+\lambda_2(20v_2)+\dots+\lambda_k(10kv_k)=0\).
+Но тогда коэффициенты линейной комбинации \((\lambda_110)v_1+(\lambda_220)v_2+\dots+(\lambda_k10k)v_k=0\) тоже не все нулевые. Тогда изначальный набор линейно зависим - противоречие.\\
+Таким образом, новые столбцы линейно независимые.
+
+\textbf{4.} По определению существуют не все нулевые коэффициенты линейной комбинации \(\lambda_1a_1+\dots+\lambda_ka_k+Bb=0\).\\
+Пусть \(B = 0\), тогда можно убрать столбец \(b\) из линейной комбинации и \(a_1,\dots,a_k\) будут линейно зависимы. Значит, \(B\ne 0\).\\
+Тогда \(b=-\frac{\lambda_1}{B}a_1-\dots-\frac{\lambda_k}{B}a_k\), ч.т.д.
+
+
+\end{document}
+

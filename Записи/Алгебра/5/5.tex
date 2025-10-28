@@ -1,0 +1,102 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+\begin{document}
+\maketitle
+
+Из обнуления линейной функции на паре одинаковых элементов следует её кососимметричность.\\
+Известно, что \(\forall z : f(z, z) = 0\)\\
+\(\forall u, v : 0 = f(u + v, u + v) = f(u + v, u) + f(u + v, v) = f(u, u) + f(u, v) + f(v, u) + f(v, v) = f(u, v) + f(v, u) \implies f(u, v) = -f(v, u)\).\\
+\\
+Любая функция от столбцов (строк) квадратной матрицы, удовлетворяющая свойствам (2), (3), (7) является функцией \(\det\).\\
+Т.е. любая полилинейная кососимметрическая функция, принимающая значение 1 для единичной матрицы, является \(\det\).\\
+\(\square\) Приведем доказательство для матриц 2x2.\\
+Пусть \(f\begin{pmatrix}
+    a_{11} & a_{12} \\
+    a_{21} & a_{22}
+\end{pmatrix}.\)\\
+\(f\begin{pmatrix}
+    a_{11} & a_{12} \\
+    a_{21} & a_{22}
+\end{pmatrix}=a_{11}f\begin{pmatrix}
+    1 & a_{12} \\
+    0 & a_{22}
+\end{pmatrix}+a_{21}f\begin{pmatrix}
+    0 & a_{12} \\
+    1 & a_{22}
+\end{pmatrix}=a_{11}a_{12}f\begin{pmatrix}
+    1 & 1 \\
+    0 & 0
+\end{pmatrix}+a_{11}a_{22}f\begin{pmatrix}
+    1 & 0 \\
+    0 & 1
+\end{pmatrix}+a_{21}a_{12}f\begin{pmatrix}
+    0 & 1 \\
+    1 & 0
+\end{pmatrix}+a_{21}a_{22}f\begin{pmatrix}
+    0 & 0 \\
+    1 & 1
+\end{pmatrix}=(a_{11}a_{22}-a_{21}a_{12})f\begin{pmatrix}
+    1 & 0 \\
+    0 & 1
+\end{pmatrix}=\det A \cdot f\begin{pmatrix}
+    1 & 0 \\
+    0 & 1
+\end{pmatrix}
+\)
+Т.е. для всех полилинейных кососимметрических \(f(x)\): \(f(A) = \det A \cdot f(E)\) (более общее утверждение).
+\(\blacksquare\)
+
+\section{Разложение определителя по элементам строки (столбца).}
+Пусть \(A\) - квадратная матрица размера \(n\). Вычеркнем \(i\)-тую строку и \(j\)-тый столбец. Определитель оставшейся матрицы размера \(n-1\) называется дополняющим минором элемента \(a_{ij}\) - \(M_{ij}\).\\
+
+Алгебраическим дополнением к элементу \(a_{ij}\) называется число \(A_{ij}=(-1)^{i+j}M_{ij}\).\\
+
+\textbf{Теорема Лапласа.}
+Разложение определителя \(\det A = \sum_{j=1}^{n}{a_{ij}A_{ij}}\) (по элементам строки).\\
+\\
+Фальшивое разложение: \(\det A = \sum_{j=1}^{n}{a_{ij}A_{kj}}=0,\ i\ne k\) (по элементам строки).\\
+
+\end{document}
+

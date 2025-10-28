@@ -1,0 +1,84 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+\begin{document}
+\maketitle
+
+\section{Сходимость последовательности}
+Последовательность называется сходящейся, если у нее есть предел.
+Число \(a\) называется пределом \(\lim_{n\to\infty}{a_n}\), если:
+\[\forall \eps > 0\ \ \exists N=N(\eps) \in \mathbb{N}\ \ \forall n > N(\eps) : |a_n-a|<\eps\]
+\[\iff a-\eps<a_n<a+\eps\]
+\[\iff a_n\in \cup_\eps(a)\text{ - \(a\) лежит в \(\eps\)-окрестности точки \(a\)}\]
+\\
+Пример:\\
+\begin{itemize}
+    \item[1)] \(a_n=1\iff \forall\eps>0 : |a_n-1|<\eps\iff a=1\text{ - предел \(a_n\)}\)\\
+        Равносильная запись: \(\lim_{n\to\infty}{1}=1\)
+    \item[2)] \(a_n=\frac{(-1)^n}{n} \iff \lim_{n->\infty}{\frac{(-1)^n}{n}}=0\)\\
+\end{itemize}
+
+\section{Свойства сходящихся последовательностей}
+
+\begin{itemize}
+    \item[1.] Если последовательность сходится, то у нее один предел.\\
+        \(\square\)\\
+        Пусть \(\exists \{b_n\}, a_1, a_2 : \lim_{n\to\infty}{b_n}=a_1, \displaystyle\lim_{n\to\infty}{b_n}=a_2\)
+        \[\forall \eps > 0\ \ \exists N_1=N_1(\eps) \in \mathbb{N}\ \ \forall n > N_1(\eps) : |b_n-a_1|<\eps\]
+        \[\forall \eps > 0\ \ \exists N_2=N_2(\eps) \in \mathbb{N}\ \ \forall n > N_2(\eps) : |b_n-a_2|<\eps\]
+        Возьмем \(\eps=\frac{|a_1-a_2|}{3}\), тогда:
+        \[\forall n > N_1(\eps) : |b_n-a_1|<\eps\]
+        \[\forall n > N_2(\eps) : |b_n-a_2|<\eps\]
+        Противоречие.\\
+        \(\blacksquare\)
+    \item[2.] Любая сходящаяся последовательность ограничена.\\
+        \(\square\)\\
+        Пусть \(eps=42\), тогда \(\exists N=N(52) \in \mathbb{N}\ \ \forall n > N(\eps) : |a_n-a|<52\)\\
+        Пусть \(m=\max\{a_N, a_{N+1}, \dots\}=\)
+    \item[3.] Пусть \(\lim_{n\to\infty}a_n=a, \lim_{n\to\infty}b_n=b\)
+        \begin{itemize}
+            \item[1)] \(\lim_{n\to\infty}{a_n\pm b_n}=a\pm b\)
+            \item[2)] \(\lim_{n\to\infty}{a_n b_n}=ab\)
+            \item[3)] \(\lim_{n\to\infty}{\frac{a_n}{b_n}}=\frac{a}{b},\ b \ne 0\)
+            \item[4)] \(\lim_{n\to\infty}{\sqrt{a_n}}=\sqrt{a},\ a \ge 0\)
+        \end{itemize}
+\end{itemize}
+
+
+
+\end{document}
+

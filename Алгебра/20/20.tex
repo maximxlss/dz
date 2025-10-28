@@ -1,0 +1,211 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{\text{НОК}}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{\text{НОД}}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% arg
+\DeclareMathOperator\Arg{Arg}
+
+% ker
+\DeclareMathOperator\Ker{Ker}
+
+% im
+\DeclareMathOperator\im{Im}
+
+% ord
+\DeclareMathOperator\ord{ord}
+
+% Aut
+\DeclareMathOperator\Aut{Aut}
+
+\begin{document}
+\maketitle
+
+\textbf{1.} Пусть \(f\) - изоморфизм. \((\mathbb{R},\cdot)\) имеет два различных элемента, удовлетворяющих \(x^2=1\): \(1, -1\). \(f(x^2)=f(1) \implies 2f(x)=1 \implies f(x)\) не может существовать, противоречие.
+
+\parskip=15pt
+\textbf{2.} Общая форма элементов: \(\begin{pmatrix}
+    a & b \\
+    0 & c
+\end{pmatrix}, a\ne 0,c\ne 0\).\\
+Пусть \(\begin{pmatrix}
+    a & b \\
+    0 & c
+\end{pmatrix}\) - элемент центра, \(\begin{pmatrix}
+    a' & b' \\
+    0 & c'
+\end{pmatrix}\) - произвольный элемент группы.\\
+\(\begin{pmatrix}
+    a & b \\
+    0 & c
+\end{pmatrix}\begin{pmatrix}
+    a' & b' \\
+    0 & c'
+\end{pmatrix}=\begin{pmatrix}
+    a' & b' \\
+    0 & c'
+\end{pmatrix}\begin{pmatrix}
+    a & b \\
+    0 & c
+\end{pmatrix}\)\\
+\(\begin{pmatrix}
+    aa' & ab'+bc' \\
+    0 & cc'
+\end{pmatrix}=\begin{pmatrix}
+    aa' & ba'+cb' \\
+    0 & cc'
+\end{pmatrix}\)\\
+\(\iff \begin{cases}
+    aa'=aa'\\
+    cc'=cc'\\
+    ab'+bc'=ba'+cb'
+\end{cases} \iff ab'+bc'=ba'+cb' \iff (a-c)b'=(a'-c')b\)\\
+Если \(b\ne 0\), то \(\frac{a-c}{b}=1\) для \(a'=2, c'=1, b'=1\), но \(\frac{a-c}{b}=2\) для \(a'=3, c'=1, b'=1\) - противоречие.\\
+Тогда \(b=0\), т.е. \((a-c)b'=0\). Так как \(b'\) - произвольное число, должно быть \(a-c=0 \iff a=c\). Т.е. все элементы центра выглядят так:\\
+\(\begin{pmatrix}
+    k & 0\\
+    0 & k
+\end{pmatrix}, k\ne 0\)
+
+\parskip=15pt
+\textbf{3.1.} \(f(a+b)=i^{a+b}=i^ai^b=f(a)f(b)\)\\
+\(\Ker f=\{n\ |\ n\in\mathbb{Z}, i^n=1\}=4\mathbb{Z}\)\\
+\(\im f = \{i, -1, -i, 1\}\subseteq\mathbb{C}^*\)\\
+\(\mathbb{Z}\slash 4\mathbb{Z}\cong\{i, -1, -i, 1\}\)\\
+
+\parskip=15pt
+\textbf{3.2.} \(f(g)=g\):\\
+\(\Ker f = \{e\}\)\\
+\(\im f = G\)\\
+\(G\slash\{e\}\cong G\)
+
+\parskip=15pt
+\(f(g)=e\):\\
+\(\Ker f = G\)\\
+\(\im f = \{e\}\)\\
+\(G\slash G\cong\{e\}\)
+
+\parskip=15pt
+\textbf{4.1.} \(f(z)=|z|\in \mathbb{R}^*\) - очевидно, гомоморфизм.\\
+\(\Ker f=U\) по опр.\\
+\(\im f\supseteq\mathbb{R}_{>0}\) т.к. \(f(x)=x, x\in\mathbb{R}_{>0}\)\\
+\(\im f\subseteq\mathbb{R}_{>0}\) т.к. \(f(x)\in\mathbb{R}_{\ge0}\) по опр. и \(f(x)=0 \iff x=0\) и \(0\notin\mathbb{C}^*\)
+
+\parskip=15pt
+\textbf{4.2.} \(f(\sigma)=\sgn \sigma\in \mathbb{R}^*\) - очевидно, гомоморфизм.\\
+\(\Ker f = \{\sigma\ |\ \sigma\in S_n \land \sgn \sigma = 1\} = A_n\)
+
+\parskip=15pt
+\textbf{4.3.} \(f(A)=|\det A|\in \mathbb{R}^*\) - очевидно, гомоморфизм.\\
+\(\Ker f = \{A\ |\ A\in \text{GL}_n(\mathbb{R})\land |\det A|=1\}=H\)\\
+\(\im f = \mathbb{R}_{>0}\), ведь можно легко составить матрицу с любым определителем, однако, матрицы с \(\det = 0\) не входят в \(\text{GL}_n(\mathbb{R})\).
+
+\parskip=15pt
+\textbf{4.4.} \(f(z)=z^n\in \mathbb{C}^*\) - очевидно, гомоморфизм.\\
+\(\Ker f = \sqrt[n]{1}\) по опр.\\
+\(\im f = U\), ведь \(f^{-1}(z)=\sqrt[n]{z}\) всегда непустое.
+
+\parskip=15pt
+\textbf{4.5.} \(f\begin{pmatrix}
+    a & b \\
+    0 & c
+\end{pmatrix}=(a, c)\in \mathbb{R}^*\times \mathbb{R}^*\)\\
+\(f\begin{pmatrix}
+    a & b \\
+    0 & c
+\end{pmatrix}\cdot f\begin{pmatrix}
+    a' & b' \\
+    0 & c'
+\end{pmatrix}=(a, c)\cdot (a', c')=(aa', cc')\)\\
+\(f\left(\begin{pmatrix}
+    a & b \\
+    0 & c
+\end{pmatrix}\begin{pmatrix}
+    a' & b' \\
+    0 & c'
+\end{pmatrix}\right)=f\begin{pmatrix}
+    aa' & \dots \\
+    0 & cc'
+\end{pmatrix}=(aa', cc')\)\\
+\(\Ker f = \{\begin{pmatrix}
+    1 & b \\
+    0 & 1
+\end{pmatrix}\ |\ b\in\mathbb{R}\}=H\)\\
+\(f^{-1}(a, b)\) содержит как минимум \(\begin{pmatrix}
+    a & 0 \\
+    0 & b
+\end{pmatrix}\), поэтому \(\im f = \mathbb{R}^*\)
+
+\parskip=15pt
+\textbf{5.1.} \(f(x)=\frac{x}{|x|}\in \mathbb{R}^*\) - очевидно, гомоморфизм.\\
+\(\Ker f = \mathbb{R}_{>0}\)\\
+\(\im f = \{-1, 1\}\)\\
+Ответ: \(\mathbb{R}^*\slash\mathbb{R}_{>0}\cong(\{-1, 1\},\cdot)\cong Z_2\)
+
+\parskip=15pt
+\textbf{5.2.} \(f(x)=x\pmod{12}\) - очевидно, гомоморфизм.\\
+\(\Ker f = 12\mathbb{Z}\)\\
+\(\im f = \{0, 4, 8\}\)\\
+Ответ: \(4\mathbb{Z}\slash 12\mathbb{Z}\cong (\{0, 4, 8\}, +)\cong Z_3\)
+
+\parskip=15pt
+\textbf{5.3} \(f(A)=\left(\frac{\det A}{|\det A|}\right)^2\in \mathbb{C}^*\)\\
+\(f(AB)=\left(\frac{\det AB}{|\det AB|}\right)^2=\left(\frac{\det A \cdot \det B}{|\det A||\det B|}\right)^2=\left(\frac{\det A}{|\det A|}\right)^2\left(\frac{\det B}{|\det B|}\right)^2=f(A)f(B)\)\\
+\(\Ker f = \{A\ |\ A\in\text{GL}_n(\mathbb{C})\land \left(\frac{\det A}{|\det A|}\right)^2=1\}=\{A\ |\ A\in\text{GL}_n(\mathbb{C})\land \frac{\det A}{|\det A|}=\pm 1\}=\\
+=\{A\ |\ A\in\text{GL}_n(\mathbb{C})\land \det A=\pm|\det A|\}=\{A\ |\ A\in\text{GL}_n(\mathbb{C})\land \det A\in R\}=B\)\\
+\(\left|\left(\frac{\det A}{|\det A|}\right)^2\right|=\left(\left|\frac{\det A}{|\det A|}\right|\right)^2=1^2=1\)\\
+Следовательно, \(\im f\subseteq U=\{z\in \mathbb{C}^*\ |\ |z|=1\}\).\\
+Очевидно, \(f(A)=z\) хотя бы для произвольной матрицы с \(\det A = \sqrt{z}\). Значит, \(\im f = U\).\\
+Ответ: \(\text{GL}_n(\mathbb{C})\slash B\cong U\).
+
+\end{document}
+

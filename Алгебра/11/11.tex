@@ -1,0 +1,156 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{НОК}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{НОД}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% arg
+\DeclareMathOperator\Arg{Arg}
+
+% im
+\DeclareMathOperator\im{Im}
+
+
+
+\begin{document}
+\maketitle
+
+\textbf{1.1.} При \(n\ne m\) результат операции не в \(\text{Mat}_{n\times m}\): матрица \(n\times m\) умножается на матрицу \(m\times n\), результат \(n\times n\).\\
+Следовательно, при \(n=m\) множество с операцией является группоидом.\\
+\((A*B)*C=AB^TC^T\ne A*(B*C)=A(BC^T)^T=ACB^T\) - операция не ассоциативна и множество с операцией не является полугруппой.\\
+Итог: Является группоидом только при \(n=m\).
+
+\parskip=15pt
+\textbf{1.2.} \(x^2 + y^2 \ge 0\) для всех \(x, y\in\mathbb{R} \implies\)  \((\mathbb{R}, *)\) и \((\mathbb{R}_{\ge0}, *)\) являются группоидами.\\
+\((x*y)*z=\sqrt{\left(\sqrt{x^2+y^2}\right)^2+z^2}=\sqrt{x^2+y^2+z^2}=\sqrt{x^2+\left(\sqrt{y^2+z^2}\right)^2}=x*(y*z)\)\\
+Значит, \((\mathbb{R}, *)\) и \((\mathbb{R}_{\ge0}, *)\) являются полугруппами.\\
+\(x*y=\sqrt{x^2+y^2}=x\) - не может быть выполнено для \(\mathbb{R}\), например, \(\sqrt{x^2+y^2}\) никак не может равняться -1 (по определению арифметического квадратного корня).\\
+Значит, \((\mathbb{R}, *)\) не является ни моноидом, ни группой.\\
+В \(\mathbb{R}_{\ge0}\): \(x*0=\sqrt{x^2+0^2}=|x|=x\). Значит, \((\mathbb{R}_{\ge0}, *)\) - моноид с нейтральным элементом 0.\\
+\(x*y=\sqrt{x^2+y^2}, \sqrt{x^2+y^2}\ge x\), поэтому обратный элемент для, например, 2 не может существовать: \(2*y\ge2\) и точно не равно 0.\\
+Итог: \((\mathbb{R}, *)\) - полугруппа, \((\mathbb{R}_{\ge0}, *)\) - моноид
+
+\parskip=15pt
+\textbf{1.3.} Отдельно операции внутри пар корректно определены на \(\mathbb{R}\), ассоциативны и имеют нейтральные элементы. Очевидно, что эти свойства переносятся на пары, нейтральный элемент: \((x, y)*(1, 0)=(x, y)\). Однако, у операции слева нет обратного элемента для \(0\), поэтому, например, у \((0, 1)\) нет обратного элемента.\\
+Итог: моноид.
+
+\parskip=15pt
+\textbf{1.4.} Чтобы квадрат элемента лежал в том же множестве с тем же модулем, нужно, чтобы \(r^2=r \implies r\in\{0, 1\}\), по условию \(r>0 \implies r=1\). Если \(r=1\), то у произведения чисел из множества модуль тоже равен 1. Операция ассоциативна, ведь это умножение. \(1\) имеет модуль \(1\), поэтому подходит на роль нейтрального элемента, кроме того, у комплексных чисел кроме нуля есть обратные, а \(0\) не входит в множество (модуль равен \(0\)).\\
+Итог: при \(r = 1\) - группа, иначе не группоид.
+
+\parskip=15pt
+\textbf{1.5.} \(x\in M \implies x=x*y\in M\) - значит, это группоид.\\
+\((x*y)*z=x*z=x=x*(y*z)=x*y=x\) - операция ассоциативна, это полугруппа.\\
+Пусть существует нейтральный элемент \(e, e*x=x \implies e=x\), значит, все элементы должны быть равны \(e\). Следовательно, если \(|M|\ne 1\), то нейтрального элемента нет. Если \(|M|=1\), то этот нейтральный элемент очевидно себе обратный, значит, это группа.\\
+Итог: при \(|M| = 1\) - группа, иначе полугруппа.
+
+\parskip=15pt
+\textbf{1.6.} Четные подстановки имеют знак \(1\) и при умножении на другую четную подстановку знак не меняется: \(1\cdot 1 = 1\). Умножение подстановок ассоциативно и имеет нейтральный элемент \(\id\) (его знак \(1\)). Любая подстановка имеет обратное, кроме того, его знак должен быть \(1\) (иначе \(-1\cdot 1=-1\ne \sgn(\id)\))\\
+Итог: группа.
+
+\parskip=15pt
+\textbf{2.} Пусть существуют \(h_1\) и \(h_2\), притом \(h_1\ne h_2\), но \(h_1g=gh_1=e\) и \(h_2g=gh_2=e\). Тогда \(h_1g=h_2g=e \implies h_1gh_1=h_2gh_1 \implies h_1e=h_2e \implies h_1=h_2\) - противоречие. Ч.т.д.
+
+\parskip=15pt
+\textbf{3.} Пусть существуют \(e_1\) и \(e_2\), притом \(\forall x: e_1x=xe_2=x\). Значит, и для \(e_1\) верно, что \(e_1e_2=e_1\). Но \(e_1e_2=e_1 \implies e_2=e_1\). Ч.т.д.
+
+\parskip=15pt
+\textbf{4.} Очевидно, операция остается ассоциативной и нейтральный элемент попадает в \(G: e*e=e\).\\
+Замкнутость: Пусть \(a\in G\) и \(b\in G\), тогда по определению \(a^{-1}\in M\) и \(b^{-1}\in M\). Тогда \((a*b)^{-1}=b^{-1}a^{-1}\in M\) (ведь \(b^{-1}a^{-1}ab=b^{-1}b=e\)). Следовательно, \(a*b \in G\).\\
+Наличие обратного: Пусть \(x\in G\), тогда существует \(x^{-1}\) и \((x^{-1})^{-1}=x\in M \implies x^{-1}\in G\).\\
+
+\parskip=15pt
+\textbf{5.} Очевидно, операция остается ассоциативной и \(e=a^0\in H\).
+Замкнутость и наличие обратного: \(x\in H\land y\in H \implies x=a^n\land y=a^m \implies x*y=\underbrace{a*a*\dots *a}_n*\underbrace{a*a*\dots *a}_m=a^{n+m}\) для неотрицательных \(n, m\), в ином случае аналогично с \(a^{-1}\) и вычитанием. По тем же соображениям \(x^{-1}=a^{-n}\in G\).
+
+\parskip=15pt
+\textbf{6.} \(\im f = \mathbb{Z}_n\), \(f^{-1}(\bar{0})=\{kn\ |\ k\in \mathbb{Z}\}\), \(f^{-1}(\bar{1})=\{kn + 1\ |\ k\in \mathbb{Z}\}\). \(f\) - сюръективно, но не инъективно (образы бесконечные).
+
+\parskip=15pt
+\textbf{7.} Пусть \(\oplus\) - логическое исключающее или, его свойства (ассоциативность, ложь как нейтральный элемент) легко проверить по таблицам истинности.\\
+Замечу, что \(A = B \iff \forall x: (x\in A \iff x\in B)\).\\
+Далее буду опускать первую половину и под \(x\in A \iff x\in B\) подразумевать \(\forall x\) и, следовательно, \(A = B\).
+
+\parskip=10pt
+Для начала докажу, что \(x\in A\Delta B \iff x\in A \oplus x\in B\):\\
+\(x\in A\Delta B \iff x\in (A\smallsetminus B)\cup(B\smallsetminus A) \iff (x\in A\smallsetminus B) \lor (x\in B\smallsetminus A)\\
+\iff (x\in A\land x\notin B) \lor (x\in B\land x\notin A)\overset{\text{по табл. ист.}}{\iff}x\in A \oplus x\in B\)
+
+\parskip=10pt
+Замкнутость: \(A\subseteq M\land B\subseteq M \implies A\Delta B\in M\)\\
+Ассоциативность: \(x\in(A\Delta B)\Delta C \iff x\in A\Delta B\oplus x\in C\\\iff x\in A\oplus x\in B\oplus x\in C\iff x\in A\oplus x\in B\Delta C\iff x\in A\Delta(B\Delta C)\)\\
+Нейтральный элемент: \(\varnothing\), ведь \(x\in\varnothing\) - ложь.\\
+Обратимость: \(A\Delta A = \varnothing\).
+
+\parskip=15pt
+\textbf{8.} Предположим, полугруппа конечная и непустая, а также не содержит идемпотентов. Тогда выберем \(a\) - произвольный элемент полугруппы.
+
+\parskip=10pt
+Найдем последовательность показателей \(f: \mathbb{N}\to\mathbb{N}\) такую, что \\\(\forall n\in\mathbb{N}, k\in\mathbb{N}, k>n\ \exists x\in\mathbb{N}\cup\{0\}: f(k)+x=2(f(n)+x)\):\\
+\(f(k)+x=2(f(n)+x) \iff f(k)+x=2f(n)+2x \iff f(k)=2f(n)+x\)\\
+Подходит, например, \(f(n)=2^n\): \(x=2^{k}-2\cdot 2^n=2^k-2^{n+1} \ge 0\), ведь \(k >= n + 1\).
+
+\parskip=10pt
+Рассмотрим последовательность \(A_n=\{a^{f(n)}\}_{n=1}^\infty\)\\
+Пусть \(\exists k\in\mathbb{N}, n\in\mathbb{N}, k>n: A_n=A_k\), значит \(a^{f(n)}=a^{f(k)}\), пусть \(x\): \(f(k)+x=2(f(n)+x)\) (существует по построению \(f\)).\\
+\(a^{f(n)}=a^{f(k)} \implies a^{f(n)+x}=a^{f(k)+x} \implies a^{f(n)+x}=a^{2(f(n)+x)}\\
+\implies a^{f(n)+x}=(a^{f(n)+x})^2\)\\
+Следовательно, \(a^{f(n)+x}\) является идемпотентом, это противоречие.
+
+\parskip=10pt
+Таким образом, если идемпотентов нет и группа непустая, \(A_n\) содержит бесконечное количество несовпадающих степеней \(a\), что противоречит конечности полугруппы.\\
+Итог, даже более сильное утверждение: множество степеней произвольного элемента полугруппы \(a\) либо бесконечно, либо содержит идемпотент.  
+
+
+\end{document}
+
+
+

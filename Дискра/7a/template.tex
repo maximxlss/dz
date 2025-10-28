@@ -1,0 +1,101 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% redefine int to be display style
+\NewCommandCopy{\originalint}{\int}
+\renewcommand{\int}[0]{\displaystyle\originalint}
+
+% define lcm
+\DeclareMathOperator{\lcm}{\text{НОК}}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{\text{НОД}}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% arg
+\DeclareMathOperator\Arg{Arg}
+
+% ker
+\DeclareMathOperator\Ker{Ker}
+
+% im
+\DeclareMathOperator\im{Im}
+
+% ord
+\DeclareMathOperator\ord{ord}
+
+% Aut
+\DeclareMathOperator\Aut{Aut}
+
+% Indicator
+\DeclareMathOperator\I{\textbf{1}}
+
+\begin{document}
+\maketitle
+
+
+\textbf{1.а)} Если убрать вершину со степенью 1, останется 7 вершин и 22 ребра. Но максимальное количество ребер в графе из 7 вершин равно \(C_7^2=21\). Противоречие.
+
+\textbf{1.б)}\\
+\includegraphics[scale=0.2]{1.png}\\
+
+\textbf{2.} Это любые графы, содержащие только следующие возможные компоненты связности:
+
+1. Звезды: центральная вершина и 0 или более других вершин, смежных исключительно с центральной.\\
+2. Треугольники \(K_3\).
+
+\textbf{3.} Допустим, это не так. Тогда произвольная вершина \(v\) имеет 201 соседа, среди которых нет смежных. Значит, произвольный сосед \(v\), \(u\) не связан как минимум с 200 другими вершинами. Но \(u\) тоже смежен с 201 вершиной! Тогда вершин в графе как минимум \(201+200=401\) - противоречие.
+
+\textbf{4.} \(G_1:\)\\
+\includegraphics[scale=0.2]{2.png}\\
+\(G_2:\)\\
+\includegraphics[scale=0.2]{3.png}\\
+
+
+\end{document}
+
+

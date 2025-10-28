@@ -1,0 +1,104 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+\begin{document}
+\maketitle
+
+\textbf{1.}
+\begin{itemize}
+    \item[(a)] \(\{x_n\}=\{1, 2, 2, 2, 2, \dots\}\)\\
+        \(\{y_n\}=\{2, 1, 1, 1, 1, \dots\}\)\\
+    \item[(b)] \(\{x_n\}=\{1, 2, 2, 2, 2, \dots\}\)\\
+        \(\{y_n\}=\{1, 2, 1, 2, 1, \dots\}\)
+\end{itemize}
+
+\textbf{2.}
+\begin{itemize}
+    \item[(a)] \(a_n=a\)\\
+    \item[(b)] \(a_n=a+\frac{1}{n}\)
+    \item[(c)] \(a_n=\begin{cases}
+        a&\text{если a - четно,}\\
+        a+\frac{1}{n}&\text{если a - нечетно}
+    \end{cases}\)
+    \item[(d)] \(a_n=asin(\frac{\pi}{2}n)\)
+\end{itemize}
+
+\textbf{3.}
+Пусть \(T(\eps)\) такая функция, что \(\forall n > T(\eps) : |x_n-x|<\eps \). Такая функция существует по определению предела.\\
+Тогда пусть \(P(\eps)=\max\{n_0,\ T(\eps)-p\}\). Для такой функции, \(\forall \eps > 0\ \forall n > P(\eps) : |y_{n}-x|<\eps \iff |x_{n+p}-x| < \eps\).
+Это так, потому что \(P(\eps) >= n_0\), т.е. \(y_n=x_{n+p}\), а также \(P(\eps) >= T(\eps)-p\), т.е. \(n+p>T(\eps)\). Т.е. \(\lim_{n\to\infty}{y_n}=x\)\\
+Аналогично для \(y_{n}=x_{n-p}\).
+
+\textbf{4.}
+\begin{itemize}
+    \item[a)] \(\abs{\frac{1}{\sqrt{3n-11}}}<\eps \iff \frac{1}{\sqrt{3n-11}}<\eps \iff \sqrt{3n-11}>\frac{1}{\eps}\)\\
+    \(\iff 3n-11>\frac{1}{\eps^2} \iff n>\frac{1}{3\eps^2} + \frac{11}{3}\).\\
+    Т.е. \(\forall \eps > 0\ \forall n > \frac{1}{3\eps^2} + \frac{11}{3} : |x_n| < \eps\), ч.т.д.
+    \item[b)] \(\abs{\frac{2n+3}{n^2}}<\eps \iff \frac{2n+3}{n^2}<\eps \iff \frac{2n+3}{n^2}<\eps \impliedby \frac{2n+3n}{n^2}<\eps \iff \frac{5}{n}<\eps\\ \iff n>\frac{5}{\eps}\).\\
+    Т.е. \(\forall \eps > 0\ \forall n > \frac{5}{\eps} : |x_n| < \eps\), ч.т.д.
+    \pagebreak
+    \item[c)] \(\abs{\frac{\cos n}{\sqrt n}}<\eps \impliedby \frac{1}{\sqrt n}<\eps \iff n>\frac{1}{\eps^2}\)\\
+    Т.е. \(\forall \eps > 0\ \forall n>\frac{1}{\eps^2} : |x_n| < \eps\), ч.т.д. 
+\end{itemize}
+
+\textbf{5.}
+Для \(x_n\) по определению: \(\forall \eps\ \exists N(\eps)\ \forall n > N(\eps): x_n < -\eps \).\\
+Для \(x_n + y_n\):
+\[\forall \eps\ \forall n > \max \{n_0, N(\eps + C)\}: x_n + y_n < \eps\]
+т.к. \(x_n\) будет меньше \(-\eps-C\), а \(y_n\) не превысит \(C\).
+Таким образом, \(N'(\eps)=\max \{n_0, N(\eps + C+1)\}\) является искомым индексом для предела. Он существует, ч.т.д.
+
+\textbf{6.}
+Пусть \(a=+\infty\). Для \(x_n\): \(\forall \eps\ \exists N(\eps)\ \forall n > N(\eps): x_n > \eps \).\\
+Для любого \(\eps > 0\), при \(n > N(\frac{\eps}{C})\) будет верно \(x_n\cdot C > \eps\), но \(y_n \ge C > 0\), значит \(x_n > 0\), а \(x_n\cdot y_n\) ещё больше, чем \(\eps\), ч.т.д.\\
+Пусть \(a=-\infty\). Для \(x_n\): \(\forall \eps\ \exists N(\eps)\ \forall n > N(\eps): x_n < -\eps \).\\
+Для любого \(\eps > 0\), при \(n > N(\frac{\eps}{C})\) будет верно \(x_n\cdot C < -\eps\), но \(y_n \ge C > 0\), значит \(x_n < 0\), а \(x_n\cdot y_n\) ещё меньше, чем \(\eps\), ч.т.д.\\
+
+
+\end{document}
+

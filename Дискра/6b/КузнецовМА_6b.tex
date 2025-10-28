@@ -1,0 +1,129 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% redefine int to be display style
+\NewCommandCopy{\originalint}{\int}
+\renewcommand{\int}[0]{\displaystyle\originalint}
+
+% define lcm
+\DeclareMathOperator{\lcm}{\text{НОК}}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{\text{НОД}}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% arg
+\DeclareMathOperator\Arg{Arg}
+
+% ker
+\DeclareMathOperator\Ker{Ker}
+
+% im
+\DeclareMathOperator\im{Im}
+
+% ord
+\DeclareMathOperator\ord{ord}
+
+% Aut
+\DeclareMathOperator\Aut{Aut}
+
+% Indicator
+\DeclareMathOperator\I{\textbf{1}}
+
+\begin{document}
+\maketitle
+
+\textbf{1.} Пусть \(f(x)=\{y\in A\ |\ y \leqslant x\}, S=f[A]\)\\
+Пусть \(x \leqslant y\), тогда \(\forall z\in f(x): z \leqslant x \implies z \leqslant y \implies z\in f(y)\). Следовательно, \(f(x)\subseteq f(y)\).\\
+Пусть \(x\ \cancel{\leqslant}\ y\). Предположим \(f(x)\subseteq f(y)\). Но \(x\in f(x)\) и \(x\notin f(y)\).\\
+Следовательно, \(x \leqslant y \iff f(x)\subseteq f(y)\).\\
+\(f^{-1}(X)=\max X\), ведь \(x\in f(x)\) и \(\forall y\in f(x), y\ne x: y\leqslant x \implies y<x\).\\
+Следовательно, \(f\) - искомый изоморфизм.
+
+\parskip=15pt
+\textbf{2.} Пусть \(f: \mathcal{B} \to \mathcal{A}\) - изоморфизм. Тогда существует \(f[(-1;0)]\) и \(f[(0;1)]\), причем \(\forall x\in f[(-1;0)], y\in f[(0;1)]: x \leqslant y\).\\
+\(f[(-1;0)]\cup f[(0;1)] = (-1;1)\) (т.к. это изоморфизм)\\
+Следовательно, \(\exists z: \forall x\in f[(-1;0)], y\in f[(0;1)] (x \leqslant z \leqslant y)\)\\
+Если \(z\in f[(-1;0)]\), то \(z\) - максимум в \(f[(-1;0)]\), а \(f^{-1}(z)\) - максимум в \((-1;0)\), что является противоречием. Аналогично для \(f[(0;1)]\) и минимума.\\
+Следовательно, \(z\notin f[(-1;0)]\cup f[(0;1)]\), т.е. \(z\notin (-1;1)\). Очевидно, тогда \(f[(-1;0)]\) или \(f[(0;1)]\) должно быть пустым, что является противоречием.
+
+\parskip=15pt
+\textbf{3.} \(ab=ba \implies (a, b)S(a, b)\)\\
+
+\parskip=1pt
+\((a, b)S(c, d) \implies\) случаи:\\
+1. \(ad=bc\land b\ne 0\ne d \implies cb=da\land d\ne 0\ne b \implies (c, d)S(a, b)\)\\
+2. \(a=c\land b=0=d \implies c=a\land d=0=b \implies (c, d)S(a, b)\)\\
+
+\parskip=1pt
+\((a, b)S(c, d)\land (c, d)S(e, f) \implies \) случаи:\\
+1. \(ad=bc\land b\ne 0\ne d\land cf=de\land d\ne 0\ne f \implies \frac{a}{b}=\frac{c}{d}=\frac{e}{f} \implies af=be\land b\ne 0\ne f \implies (a, b)S(e, f)\)\\
+2. \(ad=bc\land b\ne 0\ne d\land c=e\land d=0=f \implies \) противоречие.\\
+3. \(a=c\land b=0=d\land cf=de\land d\ne 0\ne f \implies\) противоречие.\\
+4. \(a=c\land b=0=d\land c=e\land d=0=f \implies a=e\land b=0=f \implies (a, b)S(e, f)\)
+
+\parskip=15pt
+\textbf{4.} Симметричность и антисимметричность вместе означают, что\\
+\(\forall a, b (a \leqslant b \lor b \leqslant a): (a \leqslant b \land b \leqslant a) \implies a=b\)\\
+Значит, различных сравнимых элементов быть не может, т.е.\\
+\(R=\{(x, x)\ |\ x\in A\}\).
+
+\parskip=15pt
+\textbf{5.а} \(f=f\circ\id \implies fEf\)\\
+
+\parskip=1pt
+\(fEg \implies f=g\circ \sigma \implies g=f\circ \sigma^{-1}\implies gEf\)\\
+
+\parskip=1pt
+\(fEg\land gEp \implies f=g\circ\sigma\land g=p\circ\tau \implies f=p\circ(\tau\circ\sigma) \implies fEp\)
+
+\parskip=15pt
+\textbf{5.б} Обозначу за \(d(f)=|\{i\in\mathbb{N}\ |\ f(x)=1\}|\)\\
+Очевидно, \(d(f)=d(g) \iff fEg\). Понятно, что можно достигнуть любого значения из \(\mathbb{N}\) и самой мощности \(\mathbb{N}\) как \(d(f)\) и никаких других. Очевидно, количество этих значений счётно.\\
+
+\end{document}
+

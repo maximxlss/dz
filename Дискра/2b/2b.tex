@@ -1,0 +1,92 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{\text{НОК}}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{\text{НОД}}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+\begin{document}
+\maketitle
+
+\textbf{1.}
+\(\lcm(x, y, z) = \lcm(\lcm(x, y), z) = \lcm(\frac{xy}{\gcd(x, y)}, z) = \frac{xyz}{\gcd(x, y)\gcd(\frac{xy}{\gcd(x, y)}, z)}=\\
+=\frac{xyz}{\gcd(x, y)\gcd(\lcm(x, y), z)}=\frac{xyz}{\gcd(x, y)\lcm(\gcd(x, z), \gcd(y, z))}=
+\frac{xyz\gcd(\gcd(x, z), \gcd(y, z))}{\gcd(x, y)\gcd(x, z)\gcd(y, z)}=\\
+=\frac{xyz\gcd(\gcd(x, y), z)}{\gcd(x, y)\gcd(x, z)\gcd(y, z)}=\frac{xyz\gcd(x, y, z)}{\gcd(x, y)\gcd(x, z)\gcd(y, z)}\)
+
+\textbf{2.}
+\(p^2-1=(p-1)(p+1)\)\\
+1. Всегда делится на 8: если \(2 | (p - 1)\), то либо \(4 | (p - 1) \land 2 | (p + 1)\), либо \(4 | (p + 1)\).\\
+2. Всегда делится на 3: \(p > 3\) и простое \(\implies 3\cancel{|}p\), значит \(3|(p - 1)\) или \(3|(p + 1)\).\\
+Следовательно, делится на 24.
+
+\textbf{3.}
+Пусть разница в прогрессии - \(d\), первый элемент - \(a_0\).\\
+Если \(|a_0| > 1\), взять \(i = 0\).\\
+Если \(|a_0| \le 1\), то взять \(i = 3\).
+Тогда \(|a_i| = |a_0 + 3d| > |3d| - |a_0| > 1\).\\
+Взять \(n = i + |a_i|\).\\
+\(\gcd(a_i, a_{i+|a_i|})=\gcd(a_i, a_i + |a_i|d)=\gcd(a_i, |a_i|d)=\gcd(|a_i|, |a_i|d)=|a_i| > 1\).\\
+Т.е. \(a_i\) и \(a_{i+|a_i|}\) не взаимно простые.
+
+\textbf{4.}
+\(\gcd(n^2-n+1, n^2+1)=\gcd(-n, n^2+1)=\gcd(-n, 1)=1\)
+
+\textbf{5.a)}
+\(ed\equiv1\pmod{m} \iff de+km=1=\gcd(e, m)\), следовательно, \(d\) и \(k\) можно найти при помощи расширенного алгоритма Евклида.\\
+Если \(ed\equiv1\pmod{m}\), то есть подходящее \(e\in[0;m)\).\\
+\(e=0\implies ed=0\equiv1\pmod{m}\) - противоречие.\\
+\(e=1\implies ed\equiv d\equiv1\pmod{m}\) - противоречит ограничению на \(d\).\\
+\(e=m-1\implies ed\equiv -d\equiv1\pmod{m}\) - противоречит ограничению на \(d\).\\
+\(\implies e\in[2;m-2]\)
+
+
+
+\end{document}
+

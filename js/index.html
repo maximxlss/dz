@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Oracle</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="app.js"></script>
+    <script>
+      window.addEventListener("load", () => appOracle("appOracle1", { css: "app.css" }));
+      window.addEventListener("load", () => appOracle("appOracle2", {
+        css: "app.css",
+        headerColor: "#0000f0",
+        buttonColor: "#0000f0",
+        locales: [
+            {
+                lang: "РУС",
+                title: "Оракул 2",
+                placeholder: "Задайте вопрос Оракулу 2....",
+                button: "Получить ответ",
+                defaultAnswer: "Ответ появится здесь....",
+                error: "Пожалуйста, введите вопрос",
+                answers: ["Другой ответ", "Другой другой ответ", "Возможно, 2"]
+            }
+        ],
+      }));
+    </script>
+  </head>
+  <body>
+    <table style="margin: 0 auto;">
+      <tr>
+        <td id="appOracle1"></td>
+        <td id="appOracle2"></td>
+      </tr>
+    </table>
+  </body>
+</html>

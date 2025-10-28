@@ -1,0 +1,129 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+\begin{document}
+\maketitle
+
+\section{Свойства определителя}
+\begin{itemize}
+    \item[1.] \(\det A^T=\det A\)\ (\(|A^T|=|A|\))\\
+    Т.е. свойства детерминанта, верные для строк, справедливы и для столбцов.\\
+    \(\square B=A^T,\ b_{ij}=a_{ji}\)\\
+    \begin{align*}
+        \det B &= \sum_{\sigma\in S_n}{\sgn \sigma b_{1\sigma(1)}\cdot b_{2\sigma(2)}\dots b_{n\sigma(n)}} \\
+        &=\sum_{\sigma\in S_n}{\sgn a_{\sigma(1) 1}\cdot a_{\sigma(2) 2} \dots a_{\sigma(n) n}}\\
+        &=\sum_{\sigma\in S_n}{\sgn \sigma^{-1} a_{1 \sigma^{-1}(1)}\cdot a_{2 \sigma^{-1}(2)} \dots a_{n \sigma^{-1}(n)}}=\det A
+    \end{align*}
+    \(\blacksquare\)
+    \item[2.] Определитель линеен по столбцам (строкам).\\
+    Функция \(f(x)\) линейна, если \(f(\alpha x) = \alpha f(x)\) и \(f(x_1 + x_2)=f(x_1) + f(x_2)\).\\
+    \(\iff f(\alpha x_1 + \beta x_2) = \alpha f(x_1) + \beta f(x_2)\)\\
+    Пусть \(A=(A_1, A_2, \dots, A_n)\) - матрица из столбцов \(A_1, A_2, \dots, A_n\)
+    \begin{itemize}
+        \item[a)] \(\det (\dots, \alpha A_i, \dots, A_n)=\alpha \det (\dots, A_i, \dots, A_n)=\alpha \det A\)
+        \item[b)] \(\det (\dots, A'_i+A''_i, \dots, A_n)=\det (\dots, A'_i, \dots, A_n)+\det (\dots, A''_i, \dots, A_n)\)
+    \end{itemize}
+    \item[3.] При перестановке двух столбцов (строк) определитель меняет знак.\\
+    Говорят, что \(\det\) от \(n\) столбцов (строк) является кососимметрической функцией.\\
+    \(\square\) Пусть произведение \(a_{1\alpha_1}\dots a_{i\alpha_i}\dots a_{j\alpha_j}\dots a_{n\alpha_n}\) учавствует в первом определителе \(\Delta_1\).\\
+    \(\Delta_1=\begin{vmatrix}
+        a_{11} & \dots & a_{1n} \\
+        \vdots & \ddots & \vdots \\
+        a_{i1} & \dots & a_{in} \\
+        \vdots & \ddots & \vdots \\
+        a_{j1} & \dots & a_{jn} \\
+        \vdots & \ddots & \vdots \\
+        a_{n1} & \dots & a_{nn} \\
+    \end{vmatrix},\ \Delta_2=\begin{vmatrix}
+        a_{11} & \dots & a_{1n} \\
+        \vdots & \ddots & \vdots \\
+        a_{j1} & \dots & a_{jn} \\
+        \vdots & \ddots & \vdots \\
+        a_{i1} & \dots & a_{in} \\
+        \vdots & \ddots & \vdots \\
+        a_{n1} & \dots & a_{nn} \\
+    \end{vmatrix}\)\\ (матрицы отличаются переменой мест двух строк)\\
+    Тогда это произведение учавствует и в \(\Delta_2\), потому что эти элементы все еще остаются в разных строках и столбцах. В свою очередь, подстановки, соответсвующие этим произведениям, отличаюстя на одну транспозицию, т.е. имеют противоположные знаки.\\
+    Значит, каждое произведение из \(\Delta_1\) входит и в \(\Delta_2\), но с противоположным знаком.
+    \(\blacksquare\)
+    \item[4.] Достаточные условия для \(\det A = 0\):
+    \begin{itemize}
+        \item[a)] есть хотя бы один нулевой столбец (строка) или
+        \item[b)] есть одинаковые столбцы (строки).
+    \end{itemize}
+    \(\square\) \begin{itemize}
+        \item[a)] по определению все слагаемые содержат хотя бы один нулевой множитель, .
+        \item[b)] если мы поменяем одинаковые строки, определитель должен поменять знак, но не измениться, т.е. быть равным 0.
+    \end{itemize}
+    \(\blacksquare\)
+    \item[5.] Говорят, что \(j\)-й столбец (строка) является линейной комбинацией остальных, если \(A_j=\displaystyle\sum_{\substack{k=1\\k\ne j}}^n{\alpha_k A_k}\).\\
+    Если есть строка, которая является линейной комбинацией остальных, то \(\det A=0\).\\
+    \(\square\) Пусть \(A_j=\displaystyle\sum_{\substack{k=1\\k\ne j}}^n{\alpha_k A_k}\).\\
+    \(\det(A_1, \dots, A_j, \dots, A_n)=\det(A_1, \dots, \displaystyle\sum_{\substack{k=1\\k\ne j}}^n{\alpha_k A_k}, \dots, A_n)\)\\
+    По свойству (2):\\
+    \(=\displaystyle\sum_{\substack{k=1\\k\ne j}}^n{\alpha_k \det(A_1, \dots, A_k, \dots, A_n)}\)\\
+    По свойству (4b) детерминант внутри равен 0, т.к. \(A_k\) уже есть в матрице.
+    \pagebreak
+    \item[6.] Определитель не изменится, если к некой строке прибавить линейную комбинацию других строк матрицы.\\
+    \(\square\)
+    \(\det(A_1, \dots, A_j+\displaystyle\sum_{\substack{k=1\\k\ne j}}^n{\alpha_k A_k}, \dots, A_n)=\det A + \det(A_1, \dots, \displaystyle\sum_{\substack{k=1\\k\ne j}}^n{\alpha_k A_k}, \dots, A_n)\)
+    По прошлому пункту:
+    \(=\det A\)
+    \item[Эл. пр.] Пусть матрица B получена из A с помощью элементарных преобразований, тогда \(\det \) изменится следующим образом:
+    \begin{itemize}
+        \item[1.] \((i)\leftrightarrow(j) \implies |B|=-|A|\)
+        \item[2.] \((i)\mapsto\lambda (i) \implies |B|=\lambda |A|\)
+        \item[3.] \((i)\mapsto (i) + \lambda (k) \implies |B| = |A|\)
+    \end{itemize}
+    \item[7.] Определитель диагональной матрицы равен произведению всех элементов.
+    \item[8.] Определитель верхнетреугольной матрицы \(\begin{pmatrix}
+        a_{11} & a_{12} & \dots & a_{1n} \\
+        0 & a_{22} & \ddots & \vdots \\
+        \vdots & \ddots & \ddots & a_{n-1n} \\
+        0 & \dots & 0 & a_{nn}
+    \end{pmatrix}\) равен произведению элементов на диагонали: \(\det = a_{11}a_{22}\dots a_{nn}\)
+\end{itemize}
+
+
+\end{document}
+

@@ -1,0 +1,92 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{НОК}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{НОД}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% arg
+\DeclareMathOperator\Arg{Arg}
+
+\begin{document}
+\maketitle
+
+\textbf{1.а)} \(A=\varnothing, B=\{\varnothing\}, C=\{\varnothing, \{\varnothing\}\}\)
+
+\textbf{1.б)} \(A=\varnothing, B=\{\varnothing\}, C=\{\{\varnothing\}\}\)
+
+\textbf{2.} \(\{x\in \mathbb{N}\ |\ 2|x\ \lor\ \forall d\in \mathbb{N}: d|x\implies \sin d < \frac{9}{10}\}\)
+
+\textbf{3.}
+По условию \(\exists i: \mathcal{P}(X)\in A_i\). Для этого \(i\)\\
+\(X\in\mathcal{P}(X)\in A_i\in X\) - противоречие.
+
+\textbf{4.} \(S\in\{S\}\in S\) - противоречие
+
+\textbf{5.а)} \((A\smallsetminus B) \cup B=(A\cap \bar{B})\cup B=(A\cup B)\cap(\bar{B}\cup B)=(A\cup B)\cap U=A\cup B\).\\
+\(A\cup B=A \iff B\subseteq A\)
+
+\pagebreak
+\(Oak(x)\) - \(x\) является дубом.\\
+\(Oak(\text{Канадская ель в Швеции})\) - ложь\\
+\(Oak(\text{Дидо-дуб})\) - истина\\
+\(Tree(x)\)\\
+\(Tree(\text{Bash})\) - ложь\\
+\(\forall x: (Oak(x)\to Tree(x))\) - истина\\
+\(Oak(Bash)\to Tree(Bash)\) - истина\\
+\(Oak(\text{Канадская ель в Швеции})\to Tree(\text{Канадская ель в Швеции})\) - 
+\\\\
+\(Oak(x)\to Tree(x)\)\\
+Следует\\
+\(Tree(x)\)
+
+
+\end{document}
+

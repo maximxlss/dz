@@ -1,0 +1,77 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}Домашнее задание (Математический анализ)}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+\begin{document}
+\maketitle
+
+\begin{itemize}
+	\item[1.]
+		\((P\Rightarrow R) \lor (Q\Rightarrow R) \iff \neg P\lor R \lor \neg Q\lor R \iff \neg P \lor \neg Q \lor R \iff \neg (P \land Q) \lor R \iff (P \land Q) \Rightarrow R\)\\
+		Т.е. утверждения не эквивалентны. Контрпример: \(P=0, Q=1, R=0\)
+	\item[2.]\ 
+		\begin{itemize}
+			\item[(a)] \(\exists x \in \mathbb{R} : |x - 3| < 1 \land |x|\ge4\)
+			\item[(b)] \(\exists x \in \mathbb{R} : |x - 3| > 1 \land |x|\le4\)
+			\item[(c)] \(\exists \eps\ \exists x : |x - 3| < \min(\eps; 1) \land |x^2 - 9| \ge 10\eps\)
+			\item[(d)] \(\exists \eps\ \forall \delta\ \exists x : (\delta > 0) \land (|x-3| < \delta) \land (\eps > 0) \land |x^2-9| \ge \eps\)
+		\end{itemize}
+	\item[3.]\ 
+		\begin{itemize}
+			\item[(a)] Вместо проверки верности утверждения проверим верность ему обратного из номера 2.\\
+				\[\exists x \in \mathbb{R} : |x - 3| < 1 \land |x|\ge4 \iff \begin{cases}
+					|x - 3| < 1,\\
+					|x|\ge4
+				\end{cases}\]
+				\[\iff \begin{cases}
+					x\in(2;4),\\
+					x\in(-\infty;-4]\cup[4;+\infty)
+				\end{cases}\]
+				Обратное утверждение истинно т.и.т.т. система имеет решение. Множества не пересекаются \(\iff\) решений нет \(\iff\) обратное утверждение ложно.\\
+				Следовательно, утверждение верно.
+			\item[(b)] Вновь проверим верность обратного утверждения. В нем фигурируют те же множества, что и в (a), но инвертированные. Значит, это обратное утверждение тоже ложно.\\
+				Следовательно, утверждение верно.
+			\item[(d)] Пусть \(\delta < 0\), тогда посылка ложна, а значит утверждение истинно для любых \(\eps,x\)
+		\end{itemize}
+		\pagebreak
+	\item[4.]\
+		База индукции:
+		\[a_1=2^{1-1}+1=2\]
+		\[a_2=2^{2-1}+1=3\]
+		Шаг индукции:
+		\begin{align*}
+			a_{n+1}&=3(2^{n-1}+1)-2(2^{n-2}+1)\\
+			&=3\times 2^{n-1}+3-2\times 2^{n-2}-2\\
+			&=3\times 2^{n-1}-2^{n-1}+1\\
+			&=2\times 2^{n-1}+1\\
+			&=2^n+1\\
+		\end{align*}
+\end{itemize}
+\pagebreak
+
+\end{document}
+

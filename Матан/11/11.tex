@@ -1,0 +1,85 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{НОК}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{НОД}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+\begin{document}
+\maketitle
+
+\textbf{1.a)}
+Пусть \(f(x)=x^2=O(x^2)\), тогда \(f(x)=x^3\frac{1}{x}\), где \(\frac{1}{x}\) неограничена при \(x\to0\).\\
+Т.е. \(f(x)\ne O(x^3)\), контрпример.
+Ответ: не следует.
+
+\textbf{1.b)} 
+\(\lim_{x\to 0}{\frac{x^4}{x^3}}=0 \iff x^4=o(x^3) \text{ при } x\to0\), но \(\lim_{x\to +\infty}{\frac{x^4}{x^2}}=+\infty \implies x^4\ne o(x^2)\text{ при }x\to+\infty\), контрпример.
+Ответ: не следует.
+
+\textbf{1.c)}
+\(\lim_{x\to +\infty}{\frac{x^2}{x^3}}=0 \iff x^2=o(x^3) \text{ при } x\to+\infty\), но \(\lim_{x\to 0}{\frac{x^2}{x^3}}=\infty \implies x^2\ne o(x^3)\text{ при }x\to0\), контрпример.
+Ответ: не следует.
+
+\textbf{2.}
+Пусть \(f(x)=2x,\ g(x)=x\). Тогда \(2x=O(x) \iff 2x=x\cdot2\). При этом \(\lim_{x\to+\infty}{\frac{2^{2x}}{2^x}}=\lim_{x\to+\infty}{2^x}=+\infty\), т.е. \(2^{2x}\ne O(2^x)\), контрпример.
+Ответ: нет.
+
+\textbf{3.}
+Любой многочлен 3 степени и выше будет \(o(x^2)\) при \(x\to0\), поэтому их можно игнорировать при вычислениях. Причем при подстановке в член \(o(x^2)\) членов со степенью \(x\) большей, чем \(0\), этот член останется \(o(x^2)\).\\
+\(f(2x+4x^2)=1+3(2x+4x^2)-(2x+4x^2)^2+o(x^2)\)\\
+\(f(2x+4x^2)=1+6x+12x^2-4x^2+o(x^2)\)\\
+\(f(2x+4x^2)=1+6x+8x^2+o(x^2)\)\\
+\(P(x)=1+6x+8x^2\)\\
+\(\lim_{x\to0}{\frac{f(x)-1}{x}}=\lim_{x\to0}{\frac{1+3x-x^2+o(x^2)-1}{x}}=
+\\=\lim_{x\to0}{\left(3-x+\frac{xo(x^2)}{x^2}\right)}=
+\lim_{x\to0}{\left(3-x\right)}=3\)
+
+\end{document}
+

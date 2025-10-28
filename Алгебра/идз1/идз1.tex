@@ -1,0 +1,662 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+\begin{document}
+\maketitle
+
+% \iffalse
+\textbf{1.} \(\begin{pmatrix}
+    4 & 1 & 1 & -9 \\
+    -40 & -16 & -2 & 87 \\
+    -24 & 42 & -69 & 73 \\
+    -12 & -51 & 67 & -20
+\end{pmatrix}\stackrel{\substack{
+(2)+=10(1)\\
+(3)+=6(1)\\
+(4)+=3(1)}}{\sim}\begin{pmatrix}
+    4 & 1 & 1 & -9 \\
+    0 & -6 & 8 & -3 \\
+    0 & 48 & -63 & 19 \\
+    0 & -48 & 70 & -47
+\end{pmatrix}\\\stackrel{\substack{
+(3)+=8(2)\\
+(4)-=8(2)}}{\sim}\begin{pmatrix}
+    4 & 1 & 1 & -9 \\
+    0 & -6 & 8 & -3 \\
+    0 & 0 & 1 & -5 \\
+    0 & 0 & 6 & -23
+\end{pmatrix}\stackrel{\substack{
+(4)-=6(3)}}{\sim}\begin{pmatrix}
+    4 & 1 & 1 & -9 \\
+    0 & -6 & 8 & -3 \\
+    0 & 0 & 1 & -5 \\
+    0 & 0 & 0 & 7
+\end{pmatrix} = U\)\\
+Для получения \(L\) впишу коэффициенты в соответсвующие элементы матрицы, изменив их знак.\\
+\(L = \begin{pmatrix}
+    1 & 0 & 0 & 0 \\
+    -10 & 1 & 0 & 0 \\
+    -6 & -8 & 1 & 0 \\
+    -3 & 8 & 6 & 1
+\end{pmatrix}\)
+
+\textbf{2.} \(X = A - BX \iff X + BX = A \iff (E + B)X = A\\
+E + B = \begin{pmatrix}
+    1 - 19 & 2 & 5 \\
+    0 & 1 - 18 & -8 \\
+    0 & 0 & 1 + 16
+\end{pmatrix}=\begin{pmatrix}
+    -18 & 2 & 5 \\
+    0 & -17 & -8 \\
+    0 & 0 & 17
+\end{pmatrix}\\
+\begin{pmatrix}[ccc|ccc]
+    -18 & 2 & 5 & -52 & -213 & 324 \\
+    0 & -17 & -8 & -170 & -120 & -291 \\
+    0 & 0 & 17 & 0 & 255 & -68
+\end{pmatrix}\\
+\stackrel{\substack{
+(3)/=17}
+}{\sim}
+\begin{pmatrix}[ccc|ccc]
+    -18 & 2 & 5 & -52 & -213 & 324 \\
+    0 & -17 & -8 & -170 & -120 & -291 \\
+    0 & 0 & 1 & 0 & 15 & -4
+\end{pmatrix}\\
+\stackrel{\substack{
+(1)-=5(3)\\
+(2)+=8(3)}
+}{\sim}
+\begin{pmatrix}[ccc|ccc]
+    -18 & 2 & 0 & -52 & -288 & 344 \\
+    0 & -17 & 0 & -170 & 0 & -323 \\
+    0 & 0 & 1 & 0 & 15 & -4
+\end{pmatrix}\\
+\stackrel{\substack{
+(2)/=-17}
+}{\sim}
+\begin{pmatrix}[ccc|ccc]
+    -18 & 2 & 0 & -52 & -288 & 344 \\
+    0 & 1 & 0 & 10 & 0 & 19 \\
+    0 & 0 & 1 & 0 & 15 & -4
+\end{pmatrix}\\
+\stackrel{\substack{
+(1)-=2(2)}
+}{\sim}
+\begin{pmatrix}[ccc|ccc]
+    -18 & 0 & 0 & -72 & -288 & 306 \\
+    0 & 1 & 0 & 10 & 0 & 19 \\
+    0 & 0 & 1 & 0 & 15 & -4
+\end{pmatrix}\\
+\stackrel{\substack{
+(1)/=-18}
+}{\sim}
+\begin{pmatrix}[ccc|ccc]
+    1 & 0 & 0 & 4 & 16 & -17 \\
+    0 & 1 & 0 & 10 & 0 & 19 \\
+    0 & 0 & 1 & 0 & 15 & -4
+\end{pmatrix} \implies X = \begin{pmatrix}[ccc]
+    4 & 16 & -17 \\
+    10 & 0 & 19 \\
+    0 & 15 & -4
+\end{pmatrix} \)
+
+\textbf{3.} \(ABA^{-2}=C^{-1}XC^{-1} \iff CABA^{-2}C = X \iff CABA^{-1}A^{-1}C = X\)\\
+Для вычисления X применю подстановки справа налево (для обратных читая таблицу снизу вверх).\\
+\(X = \begin{pmatrix}
+    1 & 2 & 3 & 4 & 5 & 6 \\
+    6 & 4 & 2 & 1 & 5 & 3
+\end{pmatrix}\)
+
+\textbf{4.} \(\sigma = (1\ 7\ 4\ 6\ 3)(2\ 9\ 5\ 8)\)\\
+Порядок равен НОК длин циклов - \(\text{НОК}(5, 4)=20\)\\
+\(\sigma^{-823}=\sigma^{-3}=\sigma^{-1}\sigma^{-1}\sigma^{-1}=\begin{pmatrix}
+    1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+    4 & 9 & 7 & 3 & 8 & 1 & 6 & 2 & 5
+\end{pmatrix}\)
+
+\textbf{5.} \(\sigma=(1\ 4\ 6\ 5\ 7)(2\ 3)\)\\
+\(\sigma\tau = \tau\sigma \iff \sigma = \tau\sigma\tau^{-1}\)\\
+\(\tau\sigma\tau^{-1}=(\tau(1)\ \tau(4)\ \tau(6)\ \tau(5)\ \tau(7))(\tau(2)\ \tau(3))\)\\
+Значит, все возможные \(\tau\) соответвуют всем возможным аналогичным способам записать перестановку \(\sigma\).\\
+\begin{tabular}{|c|c|}
+    \hline
+    Запись \(\sigma\) & \(\tau\) \\
+    \hline
+    (1 4 6 5 7)(2 3) & \(\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        1 & 2 & 3 & 4 & 5 & 6 & 7
+    \end{pmatrix}\) \\
+    (4 6 5 7 1)(2 3) & \(\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        4 & 2 & 3 & 6 & 7 & 5 & 1
+    \end{pmatrix}\) \\
+    (6 5 7 1 4)(2 3) & \(\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        6 & 2 & 3 & 5 & 1 & 7 & 4
+    \end{pmatrix}\) \\
+    (5 7 1 4 6)(2 3) & \(\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        5 & 2 & 3 & 7 & 4 & 1 & 6
+    \end{pmatrix}\) \\
+    (7 1 4 6 5)(2 3) & \(\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        7 & 2 & 3 & 1 & 6 & 4 & 5
+    \end{pmatrix}\) \\
+    
+    (1 4 6 5 7)(3 2) & \(\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        1 & 3 & 2 & 4 & 5 & 6 & 7
+    \end{pmatrix}\) \\
+    (4 6 5 7 1)(3 2) & \(\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        4 & 3 & 2 & 6 & 7 & 5 & 1
+    \end{pmatrix}\) \\
+    (6 5 7 1 4)(3 2) & \(\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        6 & 3 & 2 & 5 & 1 & 7 & 4
+    \end{pmatrix}\) \\
+    (5 7 1 4 6)(3 2) & \(\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        5 & 3 & 2 & 7 & 4 & 1 & 6
+    \end{pmatrix}\) \\
+    (7 1 4 6 5)(3 2) & \(\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        7 & 3 & 2 & 1 & 6 & 4 & 5
+    \end{pmatrix}\) \\
+    \hline
+\end{tabular}\\
+
+\textbf{6.} \(a_n=\begin{vmatrix}
+    40 & -25 & 0 & 0 & \dots & 0 \\
+    -15 & 40 & -25 & 0 & \dots & 0 \\
+    0 & -15 & 40 & -25 & \dots & 0 \\
+    \dots & \dots & \dots & \dots & \dots & \dots \\
+    0 & 0 & 0 & 0 & \dots & 40
+\end{vmatrix}\\
+=40\begin{vmatrix}
+    40 & -25 & 0 & \dots & 0 \\
+    -15 & 40 & -25 & \dots & 0 \\
+    \dots & \dots & \dots & \dots & \dots \\
+    0 & 0 & 0 & \dots & 40
+\end{vmatrix}+15\begin{vmatrix}
+    -25 & 0 & 0 & \dots & 0 \\
+    -15 & 40 & -25 & \dots & 0 \\
+    \dots & \dots & \dots & \dots & \dots \\
+    0 & 0 & 0 & \dots & 40
+\end{vmatrix}\\
+=40\begin{vmatrix}
+    40 & -25 & 0 & \dots & 0 \\
+    -15 & 40 & -25 & \dots & 0 \\
+    \dots & \dots & \dots & \dots & \dots \\
+    0 & 0 & 0 & \dots & 40
+\end{vmatrix}-375\begin{vmatrix}
+    40 & -25 & \dots & 0 \\
+    \dots & \dots & \dots & \dots \\
+    0 & 0 & \dots & 40
+\end{vmatrix}\\
+=40a_{n-1}-375a_{n-2}\)\\
+\(x^2-40x+375=0 \iff x\in\{15,\ 25\}\)\\
+\(a_n=c_115^n+c_225^n\)\\
+\(a_1=40 \\
+a_2=40\cdot40-15\cdot25=1225\)\\
+\(a_2=40a_1-375a_0 \iff a_0=\frac{40a_1-a_2}{375}=1\)\\
+\(\begin{cases}
+    c_1+c_2=1 \\
+    15c_1+25c_2=40
+\end{cases}\implies c_2=1-c_2 \implies 15c_1+25-25c_1=40\)\\
+\(\implies c_1=-1.5\)\\
+\(\implies c_2=2.5\)\\
+\(a_n=-1.5\cdot15^n+2.5\cdot25^n\)
+
+\textbf{7.} Пусть \(x, y, z, w\) - веса капель экстракта бобов дуриана, сока мандрагоры, эссенции мха и драконьей крови соответственно. Тогда задача состоит в решении системы уравнений:\\
+\(\begin{cases}
+    36x+48y+30z+54w=95\\
+    27x+27y+21z+21w=56\\
+    15x+24y+27z+24w=52\\
+    21x+27y+21z+21w=52
+\end{cases}\)\\
+Используя матрицу:\\
+\(\begin{pmatrix}[cccc|c]
+    36 & 48 & 30 & 54 & 95 \\
+    27 & 27 & 21 & 21 & 56 \\
+    15 & 24 & 27 & 24 & 52 \\
+    21 & 27 & 21 & 21 & 52
+\end{pmatrix}
+\stackrel{\substack{
+(2)-=1(4)
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    36 & 48 & 30 & 54 & 95 \\
+    6 & 0 & 0 & 0 & 4 \\
+    15 & 24 & 27 & 24 & 52 \\
+    21 & 27 & 21 & 21 & 52
+\end{pmatrix}
+\stackrel{\substack{
+(2)/=2\\
+(2)\Leftrightarrow(1)
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    36 & 48 & 30 & 54 & 95 \\
+    15 & 24 & 27 & 24 & 52 \\
+    21 & 27 & 21 & 21 & 52
+\end{pmatrix}\\
+\stackrel{\substack{
+(2)-=12(1)\\
+(3)-=5(1)\\
+(4)-=7(1)
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    0 & 48 & 30 & 54 & 71 \\
+    0 & 24 & 27 & 24 & 42 \\
+    0 & 27 & 21 & 21 & 38
+\end{pmatrix}
+\stackrel{\substack{
+(2)-=1(4)\\
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    0 & 21 & 9 & 33 & 33 \\
+    0 & 24 & 27 & 24 & 42 \\
+    0 & 27 & 21 & 21 & 38
+\end{pmatrix}\\
+\stackrel{\substack{
+(3)-=1(2)\\
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    0 & 21 & 9 & 33 & 33 \\
+    0 & 3 & 18 & -9 & 9 \\
+    0 & 27 & 21 & 21 & 38
+\end{pmatrix}
+\stackrel{\substack{
+(2)-=7(3)\\
+(4)-=9(3)
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    0 & 0 & -117 & 96 & -30 \\
+    0 & 3 & 18 & -9 & 9 \\
+    0 & 0 & -141 & 102 & -43
+\end{pmatrix}\\
+\stackrel{\substack{
+(2)\Leftrightarrow(3)
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    0 & 3 & 18 & -9 & 9 \\
+    0 & 0 & -117 & 96 & -30 \\
+    0 & 0 & -141 & 102 & -43
+\end{pmatrix}
+\stackrel{\substack{
+(2)/=3\\
+(3)/=-3\\
+(4)/=-1
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    0 & 1 & 6 & -3 & 3 \\
+    0 & 0 & 39 & -32 & 10 \\
+    0 & 0 & 141 & -102 & 43
+\end{pmatrix}\\
+\stackrel{\substack{
+(4)-=3(2)
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    0 & 1 & 6 & -3 & 3 \\
+    0 & 0 & 39 & -32 & 10 \\
+    0 & 0 & 24 & -6 & 13
+\end{pmatrix}
+\stackrel{\substack{
+(3)-=1(4)
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    0 & 1 & 6 & -3 & 3 \\
+    0 & 0 & 15 & -26 & -3 \\
+    0 & 0 & 24 & -6 & 13
+\end{pmatrix}\\
+\stackrel{\substack{
+(4)-=1(3)
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    0 & 1 & 6 & -3 & 3 \\
+    0 & 0 & 15 & -26 & -3 \\
+    0 & 0 & 9 & 20 & 16
+\end{pmatrix}
+\stackrel{\substack{
+(3)-=1(4)
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    0 & 1 & 6 & -3 & 3 \\
+    0 & 0 & 6 & -46 & -19 \\
+    0 & 0 & 9 & 20 & 16
+\end{pmatrix}\\
+\stackrel{\substack{
+(4)-=1(3)
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    0 & 1 & 6 & -3 & 3 \\
+    0 & 0 & 6 & -46 & -19 \\
+    0 & 0 & 3 & 66 & 35
+\end{pmatrix}
+\stackrel{\substack{
+(2)-=2(4)\\
+(3)-=2(4)
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    0 & 1 & 0 & -135 & -67 \\
+    0 & 0 & 0 & -178 & -89 \\
+    0 & 0 & 3 & 66 & 35
+\end{pmatrix}\\
+\stackrel{\substack{
+(3)/=-89\\
+(3)\Leftrightarrow(4)
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    0 & 1 & 0 & -135 & -67 \\
+    0 & 0 & 3 & 66 & 35 \\
+    0 & 0 & 0 & 2 & 1
+\end{pmatrix}
+\stackrel{\substack{
+(2)+=67\frac{1}{2}(4)\\
+(3)-=33(4)
+}}{\sim}
+\begin{pmatrix}[cccc|c]
+    3 & 0 & 0 & 0 & 2 \\
+    0 & 1 & 0 & 0 & \frac{1}{2} \\
+    0 & 0 & 3 & 0 & 2 \\
+    0 & 0 & 0 & 2 & 1
+\end{pmatrix}\\
+\implies\begin{cases}
+    3x=2\\
+    y=\frac{1}{2}\\
+    3z=2\\
+    2w=1
+\end{cases}\iff\begin{cases}
+    x=\frac{2}{3}\\
+    y=\frac{1}{2}\\
+    z=\frac{2}{3}\\
+    w=\frac{1}{2}
+\end{cases}\)
+% \fi
+
+\textbf{8.} Для 5 известных точек понадобится максимум \(x^4\), поэтому пусть искомый многочлен \(f(x)=a+bx+cx^2+dx^3+ex^4\).\\
+Тогда \(\begin{cases}
+    f(-4)=a-4b+16c-64d+256e=784\\
+    f(-1)=a-b+c-d+e=4\\
+    f(2)=a+2b+4c+8d+16e=34\\
+    f(-2)=a-2b+4c-8d+16e=46\\
+    f(3)=a+3b+9c+27d+81e=196\\
+\end{cases}\)\\
+В виде матрицы:\\
+\(\begin{pmatrix}[ccccc|c]
+    1 & -4 & 16 & -64 & 256 & 784 \\
+    1 & -1 & 1 & -1 & 1 & 4 \\
+    1 & 2 & 4 & 8 & 16 & 34 \\
+    1 & -2 & 4 & -8 & 16 & 46 \\
+    1 & 3 & 9 & 27 & 81 & 196 \\
+\end{pmatrix}
+\stackrel{\substack{
+(1)-=1(2)\\
+(3)-=1(2)\\
+(4)-=1(2)\\
+(5)-=1(2)
+}}{\sim}
+\begin{pmatrix}[ccccc|c]
+    0 & -3 & 15 & -63 & 255 & 780 \\
+    1 & -1 & 1 & -1 & 1 & 4 \\
+    0 & 3 & 3 & 9 & 15 & 30 \\
+    0 & -1 & 3 & -7 & 15 & 42 \\
+    0 & 4 & 8 & 28 & 80 & 192 \\
+\end{pmatrix}\\
+\stackrel{\substack{
+(3)/=3\\
+(1)\Leftrightarrow(2)
+}}{\sim}
+\begin{pmatrix}[ccccc|c]
+    1 & -1 & 1 & -1 & 1 & 4 \\
+    0 & -3 & 15 & -63 & 255 & 780 \\
+    0 & 1 & 1 & 3 & 5 & 10 \\
+    0 & -1 & 3 & -7 & 15 & 42 \\
+    0 & 4 & 8 & 28 & 80 & 192 \\
+\end{pmatrix}
+\stackrel{\substack{
+(1)+=1(3)\\
+(2)+=3(3)\\
+(4)+=1(3)\\
+(5)-=4(3)
+}}{\sim}
+\begin{pmatrix}[ccccc|c]
+    1 & 0 & 2 & 2 & 6 & 14 \\
+    0 & 0 & 18 & -54 & 270 & 810 \\
+    0 & 1 & 1 & 3 & 5 & 10 \\
+    0 & 0 & 4 & -4 & 20 & 52 \\
+    0 & 0 & 4 & 16 & 60 & 152 \\
+\end{pmatrix}\\
+\stackrel{\substack{
+(2)/=18\\
+(4)/=4\\
+(5)/=4\\
+(2)\Leftrightarrow(3)
+}}{\sim}
+\begin{pmatrix}[ccccc|c]
+    1 & 0 & 2 & 2 & 6 & 14 \\
+    0 & 1 & 1 & 3 & 5 & 10 \\
+    0 & 0 & 1 & -3 & 15 & 45 \\
+    0 & 0 & 1 & -1 & 5 & 13 \\
+    0 & 0 & 1 & 4 & 15 & 38 \\
+\end{pmatrix}
+\stackrel{\substack{
+(1)-=2(3)\\
+(2)-=1(3)\\
+(4)-=1(3)\\
+(5)-=1(3)\\
+}}{\sim}
+\begin{pmatrix}[ccccc|c]
+    1 & 0 & 0 & 8 & -24 & -76 \\
+    0 & 1 & 0 & 6 & -10 & -35 \\
+    0 & 0 & 1 & -3 & 15 & 45 \\
+    0 & 0 & 0 & 2 & -10 & -32 \\
+    0 & 0 & 0 & 7 & 0 & -7 \\
+\end{pmatrix}\\
+\stackrel{\substack{
+(5)/=7\\
+(4)\Leftrightarrow(5)
+}}{\sim}
+\begin{pmatrix}[ccccc|c]
+    1 & 0 & 0 & 8 & -24 & -76 \\
+    0 & 1 & 0 & 6 & -10 & -35 \\
+    0 & 0 & 1 & -3 & 15 & 45 \\
+    0 & 0 & 0 & 1 & 0 & -1 \\
+    0 & 0 & 0 & 2 & -10 & -32 \\
+\end{pmatrix}
+\stackrel{\substack{
+(1)-=8(4)\\
+(2)-=6(4)\\
+(3)+=3(4)\\
+(5)-=2(4)
+}}{\sim}
+\begin{pmatrix}[ccccc|c]
+    1 & 0 & 0 & 0 & -24 & -68 \\
+    0 & 1 & 0 & 0 & -10 & -29 \\
+    0 & 0 & 1 & 0 & 15 & 42 \\
+    0 & 0 & 0 & 1 & 0 & -1 \\
+    0 & 0 & 0 & 0 & -10 & -30 \\
+\end{pmatrix}\\
+\stackrel{\substack{
+(5)/=-10
+}}{\sim}
+\begin{pmatrix}[ccccc|c]
+    1 & 0 & 0 & 0 & -24 & -68 \\
+    0 & 1 & 0 & 0 & -10 & -29 \\
+    0 & 0 & 1 & 0 & 15 & 42 \\
+    0 & 0 & 0 & 1 & 0 & -1 \\
+    0 & 0 & 0 & 0 & 1 & 3 \\
+\end{pmatrix}
+\stackrel{\substack{
+(1)+=24(5)\\
+(2)+=10(5)\\
+(3)-=15(5)
+}}{\sim}
+\begin{pmatrix}[ccccc|c]
+    1 & 0 & 0 & 0 & 0 & 4 \\
+    0 & 1 & 0 & 0 & 0 & 1 \\
+    0 & 0 & 1 & 0 & 0 & -3 \\
+    0 & 0 & 0 & 1 & 0 & -1 \\
+    0 & 0 & 0 & 0 & 1 & 3 \\
+\end{pmatrix}\\
+\implies \begin{cases}
+    a = 4 \\ b = 1 \\ c = -3 \\ d = -1 \\ e = 3
+\end{cases} \implies f(x)=4+x-3x^2-x^3+3x^4\)
+
+\textbf{6.} Чтобы \(b\) линейно выражался через \(a_1, a_2, a_3\), должны сущестовать \(x, y, z \in \mathbb{R}\) такие, что:\\
+\(xa_1+ya_2+za_3=b\).\\
+Это можно записать в виде матриц так:\\
+\(\begin{pmatrix}
+    a & b & c
+\end{pmatrix}\begin{pmatrix}
+    x\\
+    y\\
+    z
+\end{pmatrix}=b\).\\
+Или же:\\
+\(\begin{pmatrix}
+    0 & 5 & -7\\
+    -8 & 8 & -2\\
+    -8 & 1 & -4
+\end{pmatrix}\begin{pmatrix}
+    x\\
+    y\\
+    z
+\end{pmatrix}=\begin{pmatrix}
+    6\\
+    -6\\
+    \lambda
+\end{pmatrix}\).\\
+Начну решать систему методом Гаусса:\\
+\(\begin{pmatrix}[ccc|c]
+    0 & 5 & -7 & 6\\
+    -8 & 8 & -2 & -6\\
+    -8 & 1 & -4 & \lambda
+\end{pmatrix}\stackrel{\substack{
+    (3)-=1(2)
+}}{\sim}\begin{pmatrix}[ccc|c]
+    0 & 5 & -7 & 6\\
+    -8 & 8 & -2 & -6\\
+    0 & -7 & -2 & \lambda+6
+\end{pmatrix}\stackrel{\substack{
+    (3)+=1.4(1)
+}}{\sim}\begin{pmatrix}[ccc|c]
+    0 & 5 & -7 & 6\\
+    -8 & 8 & -2 & -6\\
+    0 & 0 & -11.8 & \lambda+14.4
+\end{pmatrix}\)
+Для любого значения \(\lambda\) у системы будет решение, раз по последней строке можно найти \(z\), затем по первой \(y\) и по второй \(x\).\\
+Ответ: \(\lambda\in\mathbb{R}\).
+
+\textbf{10.} \(\begin{pmatrix}
+    1 & 0 & -4 & -5 \\
+    1 & \lambda & 4 & 5 \\
+    3 & -4 & 3 & -2 \\
+    3 & 2 & 1 & 0 \\
+\end{pmatrix}\stackrel{\substack{
+    (2\text{ стр.})\Leftrightarrow(4\text{ стр.})\\
+    (2\text{ столб.})\Leftrightarrow(4\text{ столб.})
+}}{\sim}\begin{pmatrix}
+    1 & -4 & -5 & 0 \\
+    3 & 3 & -2 & -4 \\
+    3 & 1 & 0 & 2 \\
+    1 & 4 & 5 & \lambda \\
+\end{pmatrix}\\\stackrel{\substack{
+    (2)-=3(1)\\
+    (3)-=3(1)\\
+    (4)-=3(1)
+}}{\sim}\begin{pmatrix}
+    1 & -4 & -5 & 0 \\
+    0 & 15 & 13 & -4 \\
+    0 & 13 & 15 & 2 \\
+    0 & 8 & 10 & \lambda \\
+\end{pmatrix}\stackrel{\substack{
+    (2)-=1(3)
+    (2)/=2\\
+}}{\sim}\begin{pmatrix}
+    1 & -4 & -5 & 0 \\
+    0 & 1 & -1 & -3 \\
+    0 & 13 & 15 & 2 \\
+    0 & 8 & 10 & \lambda \\
+\end{pmatrix}\\\stackrel{\substack{
+    (3)-=13(2)\\
+    (4)-=8(2)
+}}{\sim}\begin{pmatrix}
+    1 & -4 & -5 & 0 \\
+    0 & 1 & -1 & -3 \\
+    0 & 0 & 28 & 41 \\
+    0 & 0 & 18 & \lambda+24 \\
+\end{pmatrix}\stackrel{\substack{
+    (4)-=\frac{18}{28}(3)
+}}{\sim}\begin{pmatrix}
+    1 & -4 & -5 & 0 \\
+    0 & 1 & -1 & -3 \\
+    0 & 0 & 28 & 41 \\
+    0 & 0 & 0 & \lambda-\frac{33}{14} \\
+\end{pmatrix}\)\\
+Если \(\lambda-\frac{33}{14}=0 \iff \lambda=\frac{33}{14}\), то ранг равен \(3\).\\
+Иначе, ранг равен \(4\). 
+
+\end{document}
+

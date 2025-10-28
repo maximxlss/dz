@@ -1,0 +1,126 @@
+\documentclass[]{extarticle}
+
+\title{\vspace{-4.0cm}Алгебра - Лекция 3}
+\author{Кузнецов Максим (БПИ242)}
+\date{18.09.2024}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% sgn function
+\DeclareMathOperator{\Id}{Id}
+
+\begin{document}
+\maketitle
+
+\section{}
+Вспомним:\\
+\(A_{m\times n}\times x_{n\times 1}=b_{m\times 1}\) - СЛАУ, выраженная в матрицах\\
+\((A|b)\stackrel{\text{метод Гаусса}}{\rightarrow}(A'|b')\)
+(в ступенчатом виде)\\
+\(A'\times x=b'\) - упрощенная СЛАУ с тем же множеством решений.\\
+
+\section{Перестановки и подстановки}
+Всякое расположение чисел \(1,2,\dots, n\) в определенном порядке называется \textbf{перестановкой}.\\
+Обозначается \(\alpha=(\alpha_1,\alpha_2,\dots,\alpha_3)\)\\\\
+\(\alpha_i\) и \(\alpha_j\) образуют \textbf{инверсию}, если \(\alpha_i<\alpha_j\), но \(i>j\).\\
+Знаком перестановки называется число \((-1)^{\text{\#инверсий}}\).\\
+
+Пример: \(\alpha=(\stackrel{+3}{4}, \stackrel{+3}{5}, \stackrel{+0}{1}, \stackrel{+1}{3}, \stackrel{+1}{6}, \stackrel{+0}{2})\), количество инверсий в \(\alpha= 8 \)\\
+
+Если \(\sgn \alpha = -1\), то говорят, что \(\alpha\) - нечетная перестановка, а если \(\sgn \alpha=1\) - четная.\\
+Транспозиция - преобразование перестановки, при котором все элементы перестановки остаются на местах, кроме двух, которые меняюстя местами.\\
+
+\textbf{Теорема.} Любая транспозиция меняет четность перестановки.\\
+\(\square\)\begin{itemize}
+    \item[1)] Транспозиция двух соседних элементов меняет четность на 1 (меняет \(\sgn \alpha\)).
+    \item[2)] Транспозиция \(\alpha_i\) и \(\alpha_j\) соотвествует \(2k-1\) транспозициям соседних элементов, т.е. меняется знак.
+\end{itemize}
+\(\blacksquare\)
+
+Подстановка - взаимооднозначное (биективное) отображение множества \(1,2,\dots,n\) в себя.\\
+
+\(\sigma=\begin{pmatrix}
+	1 & 2 & & n \\
+	\downarrow & \downarrow & \dots & \downarrow \\
+	\sigma(1) & \sigma(2) & & \sigma(n)
+\end{pmatrix}\)\\
+
+\(S_n\) - множество всех подстановок из \(n\) элементов.\\
+\(|S_n|=n!\)\\
+\(\sigma(x)=x\) - неподвижный элемент.\\
+
+Знаком подстановки называется знак соответствующей ей перестановки.\\
+
+Транспозицией называется подстановка, в которой все элементы неподвижны, кроме двух, которые переходят друг в друга.\\
+
+Часто для перестановок используется запись "в циклах":\\
+\(\begin{pmatrix}
+ 1 & 2 & 3 & 4 \\
+ 4 & 2 & 1 & 3
+\end{pmatrix} \iff (1\ 4\ 3)(2) \text{ (1 переходит в 4, 4 переходит в 3, 3 переходит в 1; 2 переходит в 2)} \\
+\iff (1\ 4\ 3)\) \text{ (неподвижные элементы пишут не всегда)}\\
+Циклическая запись транспозиции: \((\alpha_i\ \alpha_j)\).\\
+
+Если \(\forall x : \sigma(x)=x\), то \(\sigma\) назовем тождественной подстановкой Id.\\
+
+На множестве подстановок можно ввести операцию умножения, как последовательно применение (т.е. композицию) отображений.\\
+Пример:\\
+\(\stackrel{\sigma_1}{\begin{pmatrix}
+	1 & 2 & 3 \\
+	2 & 1 & 3
+\end{pmatrix}} \circ
+\stackrel{\sigma_2}{\begin{pmatrix}
+	1 & 2 & 3 \\
+	3 & 1 & 2
+\end{pmatrix}} = \stackrel{\sigma_3}{\begin{pmatrix}
+	1 & 2 & 3 \\
+	1 & 3 & 2
+\end{pmatrix}}
+\iff
+\sigma_3(x)=\sigma_2(\sigma_1(x))
+\)\\
+
+Замечания:
+\begin{itemize}
+	\item Id играет роль нейтрального элемента для умножения подстановок.
+	\item Умножение подстановок в общем случае некоммутативно.
+	\item \(\forall \sigma \exists \sigma^{-1} : \sigma\circ\sigma^{-1}=\sigma^{-1}\circ\sigma=\Id\)
+\end{itemize}
+
+\section{Определитель}
+
+Определителем (детерминантом) квадратной матрицы порядка \(n\) называют сумму из \(n!\) слагаемых следующего вида:
+\[
+\det A=|A|=\sum_{\sigma\in S_n}{\sgn \sigma \cdot a_{1\sigma(1)} a_{2\sigma(2)} \dots a_{n\sigma(n)}}
+\]
+По сути определитель \(n\)-го порядка является суммой произведений элементов матрицы стоящих в разных строках и столбцах по всем способам так сделать с учетом знака.\\
+
+\[
+A=\begin{pmatrix}
+	a_{11} & a_{12} \\
+	a_{21} & a_{22}
+\end{pmatrix},\ \det A = |A| = a_{11}a_{22}-a_{21}a_{12}
+\]
+
+\end{document}
+

@@ -1,0 +1,210 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{\text{НОК}}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{\text{НОД}}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% arg
+\DeclareMathOperator\Arg{Arg}
+
+% ker
+\DeclareMathOperator\Ker{Ker}
+
+% ord
+\DeclareMathOperator\ord{ord}
+
+% Aut
+\DeclareMathOperator\Aut{Aut}
+
+\begin{document}
+\maketitle
+
+\textbf{1.} \(\gcd(12, 15)=3\)\\
+\(\gcd(6, 25)=1\)
+
+\parskip=15pt
+\textbf{2.} \(f(1)=3\):\\
+\begin{tabular}{ | c | c  c  c  c  c  c | } 
+    \hline
+    \(\bar{k}\) & \(\bar{0}\) & \(\bar{1}\) & \(\bar{2}\) & \(\bar{3}\) & \(\bar{4}\) & \(\bar{5}\) \\ 
+    \hline
+    \(f(\bar{k})\) & 0 & 3 & 6 & 9 & 12 & 15 \\
+    \hline
+\end{tabular}\\
+\(f(1)=15\):\\
+\begin{tabular}{ | c | c  c  c  c  c  c | } 
+    \hline
+    \(\bar{k}\) & \(\bar{0}\) & \(\bar{1}\) & \(\bar{2}\) & \(\bar{3}\) & \(\bar{4}\) & \(\bar{5}\) \\ 
+    \hline
+    \(f(\bar{k})\) & 0 & 15 & 12 & 9 & 6 & 3 \\
+    \hline
+\end{tabular}\\
+
+\parskip=15pt
+\textbf{3.} Гомоморфизм будет изоморфизмом т.и.т.т., когда \(\gcd(f(1), 18)=1\). Значит, количество изоморфизмов будет равно функции Эйлера от 18, т.е. 6.\\
+Ответ: 6.
+
+\parskip=15pt
+\textbf{4.} Подгруппы циклической группы соответсвует делителям 225. 225=\(3^2\cdot 5^2\), поэтому количество делителей равно \((2+1)(2+1)=9\). Порядок 9 будет у той подгруппы, которую порождает элемент порядка 9: это \(\frac{225}{9}=25\).
+Элементы этой подгруппы: \(0, 25, 50, 75, 100, 125, 150, 175, 200\).
+
+\parskip=15pt
+\textbf{5.1.} \(gg'=\left(i-1, (2\ 3), \begin{pmatrix}
+    3 & 4 \\
+    1 & 2
+\end{pmatrix}\right)\)
+
+\parskip=15pt
+\textbf{5.2.} \(\ord(i)=4, \ord((3\ 2\ 1))=3, \ord\begin{pmatrix}
+    0 & 1 \\
+    1 & 0
+\end{pmatrix}=2\). Значит, \(\ord g = 12\).
+
+\parskip=15pt
+\textbf{6.}
+\(\mathbb{Z}_4\): \begin{tabular}{ | c | c  c  c  c | } 
+    \hline
+    \(\bar{k}\) & \(\bar{0}\) & \(\bar{1}\) & \(\bar{2}\) & \(\bar{3}\) \\ 
+    \hline
+    \(\ord \bar{k}\) & 1 & 4 & 2 & 4 \\
+    \hline
+\end{tabular}\\
+\(\mathbb{Z}_6\): \begin{tabular}{ | c | c  c  c  c  c  c | }
+    \hline
+    \(\bar{k}\) & \(\bar{0}\) & \(\bar{1}\) & \(\bar{2}\) & \(\bar{3}\) & \(\bar{4}\) & \(\bar{5}\) \\ 
+    \hline
+    \(\ord \bar{k}\) & 1 & 6 & 3 & 2 & 3 & 6 \\
+    \hline
+\end{tabular}\\
+\(\mathbb{Z}_4\times\mathbb{Z}_6\): \begin{tabular}{ | c | c  c  c  c  c  c | }
+    \hline
+    \(\bar{k}\slash\bar{l}\) & \(\bar{0}\) & \(\bar{1}\) & \(\bar{2}\) & \(\bar{3}\) & \(\bar{4}\) & \(\bar{5}\) \\ 
+    \hline
+    \(\bar{0}\) & 1 & 6 & 3 & 2 & 3 & 6 \\
+    \hline
+    \(\bar{1}\) & 1 & 12 & 12 & 4 & 12 & 12 \\
+    \hline
+    \(\bar{2}\) & 1 & 6 & 6 & 2 & 6 & 6 \\
+    \hline
+    \(\bar{3}\) & 1 & 12 & 12 & 4 & 12 & 12 \\
+    \hline
+\end{tabular}\\
+
+\parskip=15pt
+\textbf{7.1.} \(\ord(\bar{1}, \bar{1})=\lcm(n, m)\)\\
+\(\ord(\bar{k}, \bar{l})=\lcm\left(\frac{n}{\gcd(k, n)}, \frac{m}{\gcd(l, m)}\right)\)
+
+\parskip=15pt
+\textbf{7.2.} \(\ord(\bar{1}, \bar{1})=6\) - это генератор.
+
+\parskip=15pt
+\textbf{7.3.} Если \(\gcd(n, m)=1\), то \(\lcm(n, m)=nm\) и \(\ord(\bar{1}, \bar{1})=nm\) - генератор.\\
+Если \(\mathbb{Z}_{n}\times\mathbb{Z}_{m}\cong\mathbb{Z}_{nm}\), то есть \((\bar{k}, \bar{l})\) такой, что \(\ord(\bar{k}, \bar{l})=nm\). Тогда:\\
+\(nm=\lcm\left(\frac{n}{\gcd(k, n)}, \frac{m}{\gcd(l, m)}\right)\), но \(\lcm\left(\frac{n}{\gcd(k, n)}, \frac{m}{\gcd(l, m)}\right)\le\frac{n}{\gcd(k, n)}\frac{m}{\gcd(l, m)}\)\\
+Следовательно, \(nm\le\frac{n}{\gcd(k, n)}\frac{m}{\gcd(l, m)} \implies \gcd(k, n)\gcd(l, m)\le 1 \implies \gcd(k, n) = 1 \) и \(\gcd(l, m) = 1\). Следовательно, \(nm=\lcm\left(\frac{n}{1}, \frac{m}{1}\right)=\lcm(n, m)\).\\
+Следовательно, \(\gcd(n, m) = 1\).
+
+\parskip=15pt
+\textbf{8.} \(\{(0, 0)\}\)\\
+\(\{(0, 0), (0, 1), (0, 2), (0, 3)\}\)\\
+\(\{(0, 0), (0, 2)\}\)\\
+\(\{(0, 0), (1, 0)\}\)\\
+\(\{(0, 0), (1, 0), (0, 2), (1, 2)\}\)\\
+\(\{(0, 0), (1, 2)\}\)\\
+\(\{(0, 0), (1, 0), (0, 1), (1, 1), (0, 2), (1, 2), (0, 3), (1, 3)\}\)\\
+
+\parskip=15pt
+\textbf{9.а)} \(\mathbb{Z}_6^*=\{1, 5\}\)\\
+\(\mathbb{Z}_{12}^*=\{1, 5, 7, 11\}\)
+\(\mathbb{Z}_7^*=\{1, 2, 3, 4, 5, 6\}\)
+
+\parskip=15pt
+\textbf{9.б)} \(\mathbb{Z}_6^*\) - очевидно.\\
+Для \(\mathbb{Z}_7^*\), \(3\) - генератор, его степени: \(3, 2, 6, 4, 5, 1\).\\
+Порядки элементов \(\mathbb{Z}_12^*\):\\
+\(\ord 1 = 1\)\\
+\(\ord 5 = 2\)\\
+\(\ord 7 = 2\)\\
+\(\ord 11 = 2\)\\
+- генератора нет.
+
+\parskip=15pt
+\textbf{10.}
+\begin{tabular}{ | c | c  c  c  c | }
+    \hline
+    \(k\) & 1 & \(i\) & \(-1\) & \(-i\) \\ 
+    \hline
+    \(f_1(k)\) & 1 & 2 & 4 & 3 \\
+    \hline
+    \(f_2(k)\) & 1 & 3 & 4 & 2 \\
+    \hline
+\end{tabular}\\
+
+\parskip=15pt
+\textbf{11.} Автоморфизмы \(\mathbb{Z}_6\):\\
+\begin{tabular}{ | c | c  c  c  c  c  c | }
+    \hline
+    \(k\) & 0 & 1 & 2 & 3 & 4 & 5 \\ 
+    \hline
+    \(f_1(k)\) & 0 & 1 & 2 & 3 & 4 & 5 \\
+    \hline
+    \(f_2(k)\) & 0 & 5 & 4 & 3 & 2 & 1 \\
+    \hline
+\end{tabular}\\
+\(\Aut(\mathbb{Z}_6)\cong\mathbb{Z}_2\)\\
+Автоморфизмы \(\mathbb{Q}\): \(\{f(x)=kx | k\in\mathbb{Q^*}\}\)\\
+Доказательство: очевидно, \(f(x + y)=k(x + y)=kx + ky=f(x) + f(y)\)\\
+\(f^{-1}(x)=\frac{x}{k}\)\\
+\(\Aut(\mathbb{Q})\cong\Aut(\mathbb{Q})_\times^*\) (мультипликативная группа \(\mathbb{Q}\smallsetminus\{0\}\))
+
+
+\end{document}
+

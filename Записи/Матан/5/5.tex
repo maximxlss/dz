@@ -1,0 +1,69 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+\begin{document}
+\maketitle
+
+\section{Фундаментальные последовательности.}
+Фундаментальной последовательностью называется последовательность, удовлетворяющая следующему условию:
+\[\forall \eps > 0\ \exists N=N(\eps): \forall k, n > N(\eps)\ |a_k - a_n| < \eps\]
+Теорема (критерий Каши): последовательность сходится \(\iff\) она фундаментальна.\\
+\(\square\) В правую сторону. Дано: \(\exists a\ \forall \eps > 0\ \exists N_1=N_1(\eps)\ \forall n > N_1(\eps): |a_n-a| < \eps\)
+\[|a_k - a_n| < \eps \iff |a_k - a + a - a_n| < \eps\]
+\[\impliedby \underset{<\frac{\eps}{2}}{|a_k - a|} + \underset{<\frac{\eps}{2}}{|a - a_n|} < \eps\]
+Выполнено при \(n > N_1(\frac{\eps}{2})\) \(\blacksquare\)
+
+\section{Подпоследовательности.}
+Если последовательность \(b_k=a_{n_k}\), где \(\{n_k\}_{k\in\mathbb{N}}\) - строго возрастающая последовательность номеров, то \(b_k\) - подпоследовательность \(a_k\).\\
+
+Частичным пределом последовательности \(a_n\) называется предел какой-то её подпоследовательности.\\
+\[\overline{\lim_{n\to\infty}}{a_n}=\lim_{n\to\infty}{\sup\{a_k\}_{k\ge n}}\]
+\[\lim_{\overline{n\to\infty}}{a_n}=\lim_{n\to\infty}{\inf\{a_k\}_{k\ge n}}\]
+\[\{a_n\}\text{ сходится} \iff \overline{\lim_{n\to\infty}}{a_n}=\lim_{\overline{n\to\infty}}{a_n}\]
+
+\end{document}

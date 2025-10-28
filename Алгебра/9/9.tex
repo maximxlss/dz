@@ -1,0 +1,114 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+\begin{document}
+\maketitle
+
+\textbf{3.} \[\frac{(5+i)(7-6i)}{3+i}=\frac{(5+i)(7-6i)(3-i)}{(3+i)(3-i)}
+=\frac{(5+i)(7-6i)(3-i)}{10}=\frac{(5+i)(15-25i)}{10}=\]
+\[=\frac{100-110i}{10}=10-11i\]
+
+\textbf{4.} \(i^n: i, -1, -i, 1, i, -1, -i, 1, \dots\)\\
+Т.е. \(i^n=\begin{cases}
+    1, & n \equiv 0 \pmod{4} \\
+    i, & n \equiv 1 \pmod{4} \\
+    -1, & n \equiv 2 \pmod{4} \\
+    -i, & n \equiv 3 \pmod{4} \\
+\end{cases}\)
+
+\textbf{5.} \(\begin{vmatrix}
+    a + bi & c + di \\
+    -c + di & a - bi
+\end{vmatrix}=(a + bi)(a - bi)-(c + di)(-c + di)=a^2+b^2+c^2+d^2\)\\
+\(\begin{vmatrix}
+    \cos \alpha + i \sin \alpha & 1 \\
+    1 & \cos \alpha - i \sin \alpha
+\end{vmatrix}=(\cos \alpha + i \sin \alpha)(\cos \alpha - i \sin \alpha) - 1=\\
+=(\cos^2 \alpha + \sin^2 \alpha) - 1 = 1 - 1 = 0\)\\
+\(\begin{vmatrix}
+    1 & 0 & 1 + i \\
+    0 & 1 & i \\
+    1 - i & -i & 1
+\end{vmatrix}\overset{\text{по формуле}}{=}1+0+0-(1+i)(1-i)-i(-i)=1-2-1=-2\)
+
+\textbf{6.} \(\begin{pmatrix}[cc|c]
+    1 + i & 1 - i & 1 + i \\
+    1 - i & 1 + i & 1 + 3i \\
+\end{pmatrix}\overset{\substack{(1)=(1-i)(1)\\(2)=(1+i)(2)}}{\sim}\begin{pmatrix}[cc|c]
+    2 & -2i & 2 \\
+    2 & 2i & -2+4i \\
+\end{pmatrix}\\
+\overset{\substack{(2)-=(1)}}{\sim}\begin{pmatrix}[cc|c]
+    2 & -2i & 2 \\
+    0 & 4i & -4+4i \\
+\end{pmatrix}
+\overset{\substack{(1)=\frac{1}{2}(1)\\(2)=\frac{1}{4i}(2)}}{\sim}\begin{pmatrix}[cc|c]
+    1 & -i & 1 \\
+    0 & 1 & 1+i \\
+\end{pmatrix}\\
+\overset{\substack{(1)+=i(2)}}{\sim}\begin{pmatrix}[cc|c]
+    1 & 0 & i \\
+    0 & 1 & 1+i \\
+\end{pmatrix}\implies z_1=i, z_2=1+i\)
+
+\textbf{7.} \(\begin{vmatrix}
+    1 + i & 1 - i \\
+    1 - i & 1 + i \\
+\end{vmatrix}=(1+i)^2-(1-i)^2=2\cdot2i=4i\)\\
+\(z_1=\frac{1}{4i}\begin{vmatrix}
+    1 + i & 1 - i \\
+    1 + 3i & 1 + i \\
+\end{vmatrix}=\frac{(1+i)^2-(1-i)(1+3i)}{4i}=\frac{-4}{4i}=i\)\\
+\(z_2=\frac{1}{4i}\begin{vmatrix}
+    1 + i & 1 + i \\
+    1 - i & 1 + 3i \\
+\end{vmatrix}=\frac{-4+4i}{4i}=1+i\)
+
+\end{document}
+

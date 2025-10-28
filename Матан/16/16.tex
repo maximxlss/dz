@@ -1,0 +1,113 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{\text{НОК}}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{\text{НОД}}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% arg
+\DeclareMathOperator\Arg{Arg}
+
+% ker
+\DeclareMathOperator\Ker{Ker}
+
+% ord
+\DeclareMathOperator\ord{ord}
+
+% Aut
+\DeclareMathOperator\Aut{Aut}
+
+\begin{document}
+\maketitle
+
+\textbf{1.} \(\frac{x^2+3e^x}{e^{2x}}=(x^2+3e^x)e^{-2x}=x^2e^{-2x}+3e^{-x}=x^2\sum_{i=0}^{\infty}{\frac{(-2x)^i}{i!}}+3\sum_{i=0}^{\infty}{\frac{(-x)^i}{i!}}=\\
+=\sum_{i=0}^{\infty}{\frac{(-2)^ix^{i+2}}{i!}}+\sum_{i=0}^{\infty}{\frac{3(-x)^i}{i!}}=\\
+=\sum_{i=0}^{n-2}{\frac{(-2)^ix^{i+2}}{i!}}+\sum_{i=0}^{n}{\frac{3(-x)^i}{i!}}+o(x^n)\)
+
+\parskip=15pt
+\textbf{2.} \(\sin x \cdot \cos 2x = \frac{1}{2}(\sin 3x + \sin -x) =
+\frac{1}{2}(\sin 3x - \sin x)=\\
+=\frac{1}{2}\left(\sum_{i=0}^\infty{\frac{(-1)^i(3x)^{2i+1}}{(2i+1)!}}-\sum_{i=0}^\infty{\frac{(-1)^ix^{2i+1}}{(2i+1)!}}\right)=\\
+=\sum_{i=0}^{n-1}{\frac{(-1)^i(3^{2i+1}-1)x^{2i+1}}{2(2i+1)!}}+o(x^{2n})\)
+
+\parskip=15pt
+\textbf{3.} \(\sqrt{1+2x-x^2}-\sqrt[3]{1-3x+x^3}=(1+2x-x^2)^{\frac{1}{2}}-(1-3x+x^3)^{\frac{1}{3}}=\\
+=1+\frac{1}{2}(2x-x^2)-\frac{1}{8}(2x-x^2)^2+\frac{1}{16}(2x-x^2)^3-(1+\frac{1}{3}(-3x+x^3)-\frac{1}{9}(-3x+x^3)^2+\\+\frac{5}{81}(-3x+x^3)^3)+o(x^3)
+=1+x-\frac{1}{2}x^2-\frac{1}{2}x^2+\frac{1}{2}x^3+\frac{1}{2}x^3-1+x-\frac{1}{3}x^3+x^2+\frac{5}{3}x^3+o(x^3)=\\
+=2x+\frac{7}{3}x^3+o(x^3)\)
+
+\parskip=15pt
+\textbf{4.} \((1+x)^{\sin x}=e^{\ln(1+x)\sin x}=\exp((x-\frac{1}{2}x^2+\frac{1}{3}x^3-\frac{1}{4}x^4+o(x^4))(x-\frac{1}{6}x^3+o(x^4)))=\\
+=\exp(x^2-\frac{1}{2}x^3+\frac{1}{3}x^4-\frac{1}{4}x^5-\frac{1}{6}x^4+\frac{1}{12}x^5+o(x^5))=\exp(x^2-\frac{1}{2}x^3+\frac{1}{6}x^4-\frac{1}{6}x^5+o(x^5))=\\
+=1+x^2-\frac{1}{2}x^3+\frac{1}{6}x^4-\frac{1}{6}x^5+\frac{1}{2}(x^2-\frac{1}{2}x^3+\frac{1}{6}x^4-\frac{1}{6}x^5)^2+o(x^5)=\\
+=1+x^2-\frac{1}{2}x^3+\frac{1}{6}x^4-\frac{1}{6}x^5+\frac{1}{2}x^4-\frac{1}{2}x^5+o(x^5)=\\
+=1+x^2-\frac{1}{2}x^3+\frac{2}{3}x^4-\frac{2}{3}x^5+o(x^5)\)
+
+\parskip=15pt
+\textbf{5.} \((A + B\cdot\cos x)\cdot\sin x=A\sin x + B\cdot\sin x \cdot\cos x=A\sin x + B\frac{1}{2}\sin 2x=\\
+=A(x-\frac{1}{6}x^3+o(x^4))+B\frac{1}{2}(2x-\frac{1}{6}(2x)^3+o(x^4))=(A+B)x+(-\frac{1}{6}A-\frac{2}{3}B)x^3+o(x^4)\)\\
+\(\implies \begin{cases}
+    A+B=1\\
+    -\frac{1}{6}A-\frac{2}{3}B=0
+\end{cases} \implies -\frac{1}{6}A-\frac{2}{3}(1-A)=0 \implies A=\frac{4}{3}\)\\
+\(\implies B = -\frac{1}{3}\)
+
+\parskip=15pt
+\textbf{6.} \(\cos 72^\circ=-\sin -18^\circ=\sin 18^\circ=\sin \frac{18\pi}{180}=\sin\frac{\pi}{10}=\\
+=\frac{\pi}{10}-\frac{1}{6}\left(\frac{\pi}{10}\right)^3+\frac{1}{120}\left(\frac{\pi}{10}\right)^5\cos\alpha, \alpha\in(0;\frac{\pi}{10})\)\\
+\(\frac{1}{120}\left(\frac{\pi}{10}\right)^5\cos\alpha<\frac{1}{120}\left(\frac{4}{10}\right)^5<10^{-4}\)\\
+\(\pi=3.14+\delta, |\delta| < \frac{1}{500}\\
+\pi^3=30.959144+29.5788\delta+\dots=30.96+\epsilon, |\epsilon| < \frac{1}{16}\\
+\frac{\pi}{10}-\frac{1}{6}\left(\frac{\pi}{10}\right)^3=\frac{3.14+\delta}{10}-\frac{30.96+\epsilon}{6000}=\\
+=0.30884+\frac{\delta}{10}+\frac{\epsilon}{6000}=0.309+\xi, |\xi|<10^{-3}\\
+\cos 72^\circ\sim0.309\)
+
+\end{document}
+

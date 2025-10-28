@@ -1,0 +1,122 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+\begin{document}
+\maketitle
+
+\textbf{1.} init(студент) = с : init(тудент) = \dots = с : т : у : д : е : н : init(т)=\\
+= с : т : у : д : е : н : [] = студен\\
+Пусть s : a для списка s и символа a означает app(s, a : [])\\
+rev(студен) = rev(туден) : с = \dots = (((((rev([]) : н) : е) : д) : у) : т) : с =\\
+= ((((([] : н) : е) : д) : у) : т) : с = недутс\\
+init(недутс) = н : init(едутс) = н : : е : д : у : т : init(с) =\\
+= н : : е : д : у : т : [] = недут\\
+Ч.т.д.\\
+
+\textbf{2.} \begin{itemize}
+    \item[а)] \(s = [] \implies len(s) = 0\) по определению.\\
+        Пусть \(len(s) = 0\). Если \(s = a : t\), то \(len(s) = len(t) + 1\), т.е. \(len(s) > len(t) \implies len(s) > 0\), противоречие. Следовательно, \(s = []\).
+    \item[б)] (База). Пусть \(s = []\). Тогда \(len(app([], t))=len([])+len(t) \iff len(t)=len(t)\).\\
+        (Шаг). \(\forall a\in A: len(app(a : s, t))=len(a : s)+len(t) \\
+        \iff len(a : app(s, t)) = len(s) + len(t) + 1 \\
+        \iff len(app(s, t)) + 1 = len(s) + len(t) + 1 \\
+        \iff len(app(s, t)) = len(s) + len(t)\) (верно по предположению индукции)\\
+        По принципу индукции по спискам, утверждение верно для всех списков.
+    \item[в)] (База). Пусть \(s = []\). Тогда \(len(rev([]))=len([])\) по определению \(rev\).\\
+        (Шаг). Пусть предположение индукции \(len(rev(s)) = len(s)\).\\ Тогда \(\forall a\in A: len(rev(a:s))=\\
+        = len(app(rev(s), a : []))= len(rev(s)) + len(a : []) =\\
+        = len(rev(s)) + 1 = len(s) + 1 = len(a : s)\)\\
+        По принципу индукции по спискам, утверждение верно для всех списков.
+\end{itemize}
+
+\textbf{3.} \(app(t, s) = app(r, s) \\
+\iff rev(app(t, s)) = rev(app(r, s)) \\
+\iff app(rev(s), rev(t)) = app(rev(s), rev(r))\) (из листка 1a, задание 7а)\\
+\(\iff rev(t) = rev(r)\) (из листка 1а, задание 5)\\
+\(\iff rev(rev(t)) = rev(rev(r))\)\\
+\(\iff t = r\) (из листка 1а, задание 7б)
+\pagebreak
+
+\textbf{4.} (База). \(1^2=\frac{1(1 + 1)(2\cdot1+1)}{6}=1\).\\
+(Шаг). Пусть \(1^2+2^2+\dots+n^2 = \frac{n(n + 1)(2n+1)}{6}\).\\
+Тогда \(1^2+2^2+\dots+n^2+(n+1)^2=\frac{n(n + 1)(2n+1)}{6}+(n+1)^2\\
+= \frac{n(n + 1)(2n+1)}{6}+(n+1)^2=\frac{n(n + 1)(2n+1)+6(n+1)^2}{6}\\
+= \frac{(n + 1)(n(2n+1)+6(n+1))}{6}=\frac{(n + 1)(2n^2+n+6n+6)}{6}\\
+=\frac{(n + 1)(2n^2+4n+3n+6)}{6}=\frac{(n + 1)(2n(n+2)+3(n+2))}{6}\\
+=\frac{(n + 1)(n+2)(2n+3)}{6}= \frac{(n + 1)((n+1)+1)(2(n+1)+1)}{6}\)\\
+По принципу математической индукции утверждение верно для всех \(n\ge1\).
+
+\textbf{5.} (База). \(\frac{1}{3}+\frac{1}{4}=\frac{7}{12}=\frac{14}{24}>\frac{13}{24}\).
+(Шаг). Пусть \(a_n=\frac{1}{n+1}+\frac{1}{n+2}+\dots+\frac{1}{2n}>\frac{13}{24}\).\\
+Тогда \(a_{n+1}=\frac{1}{(n+1)+1}+\frac{1}{(n+1)+2}+\dots+\frac{1}{2(n+1)}=\frac{1}{n+2}+\frac{1}{n+3}+\dots+\frac{1}{2n}+\frac{1}{2n+1}+\frac{1}{2n+2}\\
+=-\frac{1}{n+1}+\frac{1}{n+1}+\frac{1}{n+2}+\frac{1}{n+3}+\dots+\frac{1}{2n}+\frac{1}{2n+1}+\frac{1}{2n+2}=a_n+\frac{1}{2n+1}+\frac{1}{2n+2}-\frac{1}{n+1}\\
+=a_n+\frac{(2n+2)(n+1)+(2n+1)(n+1)-(2n+1)(2n+2)}{(2n+1)(2n+2)(n+1)}=a_n+\frac{2n^2+4n+2+2n^2+3n+1-4n^2-6n-2}{(2n+1)(2n+2)(n+1)}\\
+=a_n+\frac{n+1}{(2n+1)(2n+2)(n+1)}=a_n+\frac{1}{(2n+1)(2n+2)}\).\\
+Т.к. \(\frac{1}{(2n+1)(2n+2)}>0\), то \(a_{n+1}>a_n>\frac{13}{24}\).\\
+По принципу математической индукции утверждение верно для всех \(n>1\).
+
+\textbf{6.} (База). Для страны из одного города утверждение верно.\\
+(Шаг). Предположим, для любой страны из \(n\) городов утверждение верно.\\Тогда в произвольной стране из \(n + 1\) городов выберем произвольный город (назовем его Воронеж). Если убрать из страны все дороги, связанные с Воронежем, а также сам Воронеж, останется страна из \(n\) городов. Дороги в ней будут так же между любыми двумя городами, а значит для нее верно наше утверждение: существует город (назовем его Москва), из которого можно добраться в любой другой город. Это утверждение так же применимо к этому подмножеству в изначальной стране.\\
+Рассмотрим дороги между Воронежем и другими городами.\\
+Пусть все они направлены из Воронежа в другой город. Тогда из Воронежа можно добраться в любой город, т.е. утвеждение верно.\\
+Иначе среди них есть дорога, которая следует в Воронеж. По ней можно добраться в Воронеж из некоего города, в который можно добраться из Москвы, т.е. в Воронеж можно добраться из Москвы. Так как в остальные города тоже можно добраться из Москвы, то утвреждение верно.\\
+Таким образом, если утверждение верно для любой страны из \(n\) городов, то оно верно для любой страны из \(n + 1\) городов.\\
+По принципу математической индукции утверждение верно для страны из любого конечного количества городов \(n\ge1\)
+\pagebreak
+
+\textbf{8.} Обозначим \(a_k=1+\frac{1}{2}+\frac{1}{3}+\dots+\frac{1}{k}\).\\
+Рассмотрим \(a_{2k}=1+\frac{1}{2}+\frac{1}{3}+\dots+\frac{1}{k}+\frac{1}{k+1}+\dots+\frac{1}{2k}=a_k+\frac{1}{k+1}+\dots+\frac{1}{2k}\)
+\(\frac{1}{k+1}+\dots+\frac{1}{2k}> \frac{1}{2k}+\dots+\frac{1}{2k}\)\\
+\(\frac{1}{2k}+\dots+\frac{1}{2k}=\frac{k}{2k}=\frac{1}{2} \implies a_{2k} > a_k + \frac{1}{2} \implies a_{4k} > a_k + 1\)\\
+(База). Для \(n = 0 : a_1 = 1 > 0\).\\
+(Шаг). Пусть для \(n\) подходит \(k: a_k \ge n\). Тогда для \(n + 1\) подходит \(4k: a_{4k} > a_k + 1 \ge n + 1\).\\
+По принципу математической индукции для любого \(n\in\mathbb{N}\) найдется \(k\).
+
+\end{document}
+

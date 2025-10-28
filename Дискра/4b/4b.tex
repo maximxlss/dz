@@ -1,0 +1,137 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{\text{НОК}}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{\text{НОД}}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% arg
+\DeclareMathOperator\Arg{Arg}
+
+% ker
+\DeclareMathOperator\Ker{Ker}
+
+% im
+\DeclareMathOperator\im{Im}
+
+% ord
+\DeclareMathOperator\ord{ord}
+
+% Aut
+\DeclareMathOperator\Aut{Aut}
+
+% Indicator
+\DeclareMathOperator\I{\textbf{1}}
+
+\begin{document}
+\maketitle
+
+
+\textbf{1.} Пусть \(f: A\cup B\to C\), тогда можно выбрать \(f_A = \{(x, y)\in f\ |\ x\in A\}\in C^A\).\\
+Аналогично, \(f_B=\{(x, y)\in f\ |\ x\in B\}\in C^B\). Очевидно, это функции.\\
+Рассмотрим функцию \(\phi: C^{A\cup B}\to C^A\times C^B\) такую, что \(\phi(f)=(f_A,f_B)\).\\
+Проверим, что \(\phi^{-1}(f_A, f_B)=f_A\cup f_B\) - обратная к ней (тогда \(\phi\) - биекция).\\
+\(\phi(\phi^{-1}(f_A, f_B))=\phi(f_A\cup f_B)=(\{(x, y)\in f_A\cup f_B\ |\ x\in A\}, \{(x, y)\in f_A\cup f_B\ |\ x\in B\})\)\\
+\(\{(x, y)\in f_B\ |\ x\in A\}=\varnothing\), ведь \(\forall (x, y)\in f_B: x\in B\), но \(A\cap B=\varnothing\).\\
+Аналогично, \(\{(x, y)\in f_A\ |\ x\in B\}=\varnothing\).\\
+Тогда \((\{(x, y)\in f_A\cup f_B\ |\ x\in A\}, \{(x, y)\in f_A\cup f_B\ |\ x\in B\})=\\
+=(\{(x, y)\in f_A\ |\ x\in A\}, \{(x, y)\in f_B\ |\ x\in B\})=(f_A, f_B)\).
+
+\parskip=15pt
+\textbf{2.} Функция \(\phi: A\to\mathcal{P}_1(A)\), заданная формулой \(\phi(x)=\{x\}\), имеет обратную \(\phi^{-1}(X)=x, X=\{x\}\), т.е. биекция.
+
+\parskip=15pt
+\textbf{3.а)} \(\I_{(A\cup B)\smallsetminus C}(x)=\I_{(A\cup B)\cap \overline{C}}(x)=\I_{A\cup B}(x)\I_{\overline{C}}(x)=\\
+=(\I_{A}(x)+\I_{B}(x)-\I_{A}(x)\I_{B}(x))(1-\I_{C}(x))=\\
+=\I_{A}(x)+\I_{B}(x)-\I_{A}(x)\I_{B}(x)-\I_{A}(x)\I_{C}(x)-\I_{B}(x)\I_{C}(x)+\I_{A}(x)\I_{B}(x)\I_{C}(x)=\\
+=\I_{A}(x)(1-\I_{C}(x))+\I_{B}(x)(1-\I_{C}(x))-\I_{A}(x)\I_{B}(x)(1-\I_{C}(x))=\\
+=\I_{A\smallsetminus C}(x)+\I_{B\smallsetminus C}(x)-\I_{(A\cap B)\smallsetminus C}(x)=\\
+=\I_{A\smallsetminus C}(x)+\I_{B\smallsetminus C}(x)-\I_{A\smallsetminus C}(x)\I_{B\smallsetminus C}(x)=\\
+=\I_{(A\smallsetminus C)\cup(B\smallsetminus C)}(x)\)
+
+\parskip=15pt
+\textbf{3.б)} \(\I_{(A\smallsetminus B)\cup B}(x)=\I_{A\smallsetminus B}(x)+\I_B(x)-\I_{A\smallsetminus B}(x)\I_B(x)=\\
+=\I_A(x)(1-\I_B(x))+\I_B(x)-\I_A(x)(1-\I_B(x))\I_B(x)=\\
+=\I_A(x)-\I_A(x)\I_B(x)+\I_B(x)-\I_A(x)\I_B(x)+\I_A(x)\I_B(x)=\\
+=\I_A(x)-\I_A(x)\I_B(x)+\I_B(x)=\I_A(x)\\
+\implies\I_B(x)-\I_A(x)\I_B(x)=0\\
+\implies\I_B(x)=\I_A(x)\I_B(x)\\
+\implies\I_B(x)\le\I_A(x)\I_B(x)\\
+\implies\I_B(x)\le\I_A(x)\\
+\implies B\subseteq A\)
+
+\parskip=15pt
+\textbf{4.а)} \(\mathbb{N}^{\mathbb{N}\times\mathbb{Q}}\times\mathbb{N}\sim\mathbb{N}^{\mathbb{N}\times\mathbb{N}}\times\mathbb{N}\sim\mathbb{N}^{\mathbb{N}}\times\mathbb{N}\sim\mathbb{R}\times\mathbb{N}\sim\mathbb{R}\sim\mathbb{R}^\mathbb{N}\sim\mathbb{R}^\mathbb{Q}\)
+
+\parskip=15pt
+\textbf{4.б)} \(\underline{5}^\mathbb{N}\lesssim\mathbb{N}^\mathbb{N}\sim\mathbb{R}\land \mathbb{R}\sim\underline{2}^\mathbb{N}\lesssim\underline{5}^\mathbb{N}\implies \underline{5}^\mathbb{N}\sim\mathbb{R}\)\\
+Аналогично для \(\underline{3}^\mathbb{N}\)
+
+\parskip=15pt
+\textbf{4.в)} Перемещения и масштабироавания на плоскости обратимы, а значит инъективны. Этими преобразованиями можно поместить любой квадрат в любой круг и наоборот, следовательно, они равномощны.
+
+\parskip=15pt
+\textbf{4.г)} Множество всех треугольников \(\lesssim\) множество всех троек точек \(\sim\mathbb{R}^6\sim\mathbb{R}\).\\
+\(\mathbb{R}\lesssim\) множество всех треугольников, инъекция из \(x\) в треугольник с вершинами \((-1, -1), (-1, 1), (0, x)\).
+
+\parskip=15pt
+\textbf{5.} \(\mathbb{R}^\mathbb{R}\lesssim \mathcal{P}(\mathbb{R}\times\mathbb{R})\sim\mathcal{P}(\mathbb{R})\)\\
+\(\mathcal{P}(\mathbb{R})\sim 2^{\mathbb{R}}\lesssim \mathbb{R}^\mathbb{R}\)
+
+\parskip=15pt
+\textbf{7.} Пусть \(S'\) - множество всех прямых \(\{\{(x, y)\ |\ x\in\mathbb{R}\}\ |\ y\in\mathbb{R}\}\). Очевидно, что для \(S'\) выполняются все данные условия. Пусть \(f:\mathbb{R}^2\to\mathbb{R}\) - инъекция (существует, ведь \(\mathbb{R}^2\sim\mathbb{R}\)), тогда допустим \(S=\{\{f(x, y)\ |\ x\in\mathbb{R}\}\ |\ y\in\mathbb{R}\}\). Из инъективности очевидно, что условия все еще выполняются.
+
+\parskip=15pt
+\textbf{8.} Преобразование из \(C\in\mathbb{R}\) в константную (и непрерывную) функцию \(f(x)=C\), очевидно, инъективно.\\
+Для любой непрерывной функции \(\mathbb{R}\to\mathbb{R}\) выберем из нее рациональные точки, получив функцию \(\mathbb{Q}\to\mathbb{R}\). Из определения непрерывности по Гейне, все потерянные точки можно восстановить из рациональных пределов, поэтому это преобразование обратимо и, соответсвенно, инъективно. Значит, \(C\lesssim\mathbb{R}^\mathbb{Q}\sim\mathbb{R}^\mathbb{N}\sim\mathbb{R}\). 
+
+
+\end{document}
+

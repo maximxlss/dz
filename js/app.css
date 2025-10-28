@@ -1,0 +1,79 @@
+.appOracle {
+    font-family: Comic Sans, cursive;
+    text-align: center;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    gap: 10px;
+}
+
+.appOracle .header {
+    font-size: 24px;
+    padding: 10px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+    color: black;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0px 1px rgba(0, 0, 0, 0.1);
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-shadow: 2px 4px 5px rgba(0, 0, 0, 0.3);
+}
+
+.appOracle .answerField {
+    font: inherit;
+    width: 90%;
+    padding: 15px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    background: #eee;
+    font-size: 16px;
+    text-align: center;
+}
+
+.appOracle .inputField {
+    font: inherit;
+    width: 90%;
+    padding: 15px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    background: #eee;
+    font-size: 16px;
+    text-align: center;
+}
+
+.appOracle .askButton {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+    box-shadow: inset 0 0 0px 1px rgba(0, 0, 0, 0.1);
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 16px;
+}
+
+.appOracle .askButton:hover {
+    filter: brightness(90%);
+}
+
+.appOracle .langSwitchButton {
+    border: 1px solid black;
+    border-radius: 10%;
+    background-color: white;
+    padding: 3px 3px;
+    font-size: 12px;
+    cursor: pointer;
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
+  

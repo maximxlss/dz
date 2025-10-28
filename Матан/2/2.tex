@@ -1,0 +1,114 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}Матан ДЗ}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+\begin{document}
+\maketitle
+
+\textbf{1.}\
+\((a+b+c)^n=\displaystyle\sum_{n_1+n_2+n_3=n}{\frac{n!}{n_1!n_2!n_3!}a^{n_1}b^{n_2}c^{n_3}}\)\\
+\begin{itemize}
+	\item[a)] Два набора \(n_i\), для которых получается \(x^3\): \((2, 1, 1),\ (1, 3, 0)\).\\
+	Значит, одночлен, содержащий \(x^3\) равен \(\frac{4!}{2!1!1!} 1^2 (2x)^1 (-3x^2)^1+\frac{4!}{1!3!0!} 1^1 (2x)^3 (-3x^2)^0=-72x^3+32x^3=-40x^3\).\\ Ответ: -40. 
+	\item[b)] Наборы \(n_i\), для которых получается \(x^4\): \((2, 0, 2),\ (0, 4, 0),\ (1, 2, 1)\).\\
+	Одночлен: \(\frac{4!}{2!0!2!}(1)^2 (2x)^0 (-3x^2)^2+\frac{4!}{0!4!0!}(1)^0(2x)^4(-3x^2)^0+\frac{4!}{1!2!1!}(1)^1(2x)^2(-3x^2)^1=54x^4+16x^4-144x^3=-74x^4\).\\ Ответ: -74.
+\end{itemize}
+
+\textbf{2.}\
+\begin{itemize}
+	\item[a)] Пусть \(x_n=n\), тогда \(\forall m\) возьмем \(n=m+1\) и \(m\ne n\), ч.т.д.\\
+	Ответ: \(x_n=n\).
+	\item[b)] Пусть \(x_n=-n\), тогда \(\forall n: x_n<x_{n-1} \iff -n<-n+1\), по индукции \(\forall N\ \forall n > N: x_n<x_N\), ч.т.д.\\
+	Ответ: \(x_n=-n\).
+	\item[c)] Пусть \(x_n=\frac{1}{n-1.5}\). Тогда можно принять \(N_1=2, x_{N_1}=2\), а дальше последовательность убывает; \(N_2=1, x_{N_2}=-2\), а остальные значения положительные.\\
+	Ответ: \(x_n=\frac{1}{n-1.5}\).
+	\item[d)] Пусть \(x_n=n\). Если \(n < m\), то \(x_n < x_m\).\\
+	Ответ: \(x_n=n\).
+	\item[e)] Пусть \(x_n=n\sin(\frac{\pi}{2}n)\). Для нечетных \(n\) и \(n+2\): \(x_n=-x_{n+2}=\pm n\) (для четных \(x_n=0\)). Эти нечетные элементы удовлетворяют условию для всех предыдущих элементов. Т.к. нечетные числа могут быть сколь угодно большими, условие удовлетворено для любого \(n\).\\
+	Ответ: \(x_n=n\sin(\frac{\pi}{2}n)\).
+\end{itemize}
+\pagebreak
+
+\textbf{3.}\
+\begin{itemize}
+	\item[a)] Пусть нижняя граница \(-10\), верхняя \(10\).\\
+	\(\frac{n^2+4n+8}{(n+1)^2}>-10 \iff 11n^2+24n+18>0\ \iff x\in\mathbb{R}\ni\mathbb{N}\).\\
+	\(\frac{n^2+4n+8}{(n+1)^2}<10 \iff 9n^2+16n+2>0\), для \(n=1, 27>0\), для \(n=2, 50>27\), т.е. функция возрастает и, т.к. это квадратный трехчлен с ведущим коэффициентом \(>0\), продолжит возрастать и быть \(>0\).\\
+	Т.е. последовательность ограничена между \(-10\) и \(10\).
+	\item[b)] Очевидно, \(\sqrt{n+1}>\sqrt{n-1}\) (т.к. \(f(x)=\sqrt{x}\) возрастающая). Значит, элементы последовательности все отрицательные и последовательность ограничена сверху числом 0.\\
+	Рассмотрим \(\sqrt{n-1}-\sqrt{n+1}\). \((\sqrt{n-1}-\sqrt{n+1})(\sqrt{n-1}+\sqrt{n+1})=(n-1)-(n+1)=-2\) имеет меньшее значение, т.к. левый множитель \(<0\), а правый \(>1\). Т.е. последовательность ограничена снизу числом \(-2\).\\
+	Т.е. последовательность ограничена между \(-2\) и \(0\).	
+\end{itemize}
+
+\textbf{4.}\
+\begin{itemize}
+	\item[a)] \(\frac{n^3}{n^2+1}> \frac{n^3-1}{n^2+n+1}=\frac{(n-1)\bcancel{(n^2+n+1)}}{\bcancel{n^2+n+1}} >N \iff n>N+1\)\\
+	Т.е. при \(n=N+2\) удовлетворено \(\frac{n^3}{n^2+1}>N\), т.е. последовательность неограничена.
+	\item[b)] -
+\end{itemize}
+
+\textbf{5.}\
+\begin{itemize}
+	\item[a)] \(a_{n+1}>a_n \iff \frac{3(n+1)+4}{(n+1)+2}>\frac{3n+4}{n+2} \iff \frac{3n+7}{n+3}>\frac{3n+4}{n+2} \iff\)\\
+	\(\iff (3n+7)(n+2)>(3n+4)(n+3) \iff\)\\
+	\(\iff 3n^2+13n+14>3n^2+13n+12 \iff 14>12\)\\
+	Т.е. с самого первого номера \(n=1\) последовательность возрастает.
+	\item[b)] \(a_{n+1}<a_n \iff \frac{(3(n+1)+1)^2}{3^{n+1}}<\frac{(3n+1)^2}{3^n} \iff \frac{(3n+4)^2}{3\cdot\bcancel{3^n}}<\frac{(3n+1)^2}{\bcancel{3^n}} \iff\)\\
+	\(\iff (3n+4)^2<3(3n+1)^2 \iff 9n^2+24n+16<27n^2+18n+3 \iff\)\\
+	\(\iff -18n^2+6n+13<0\)\\
+	При \(n=2\) трехчлен равен -58, при \(n=3\) он равен -131, значит он убывает и далее только отрицательный (т.к. ведущий коэффициент \(<0\)).
+	Т.е. при \(n\ge 2\) последовательность убывает.
+\end{itemize}
+\pagebreak
+
+\textbf{6.}
+\begin{itemize}
+	\item[a)] \(x_2=0.5\cdot 2^2-1=1,\ x_3=0.5\cdot 1^2-1=-0.5\).\\
+	Предположим, что \(x_n\in(-1;1),\ n>2\). База индукции выше, шаг следующий:\\
+	\(x_n\in(-1;1)\implies x_n^2\in(0;1)\implies 0.5x_n^2\in(0;0.5)\\
+	\implies 0.5x_n^2-1\in(-1;-0.5)\subseteq(-1;1)\).
+	Т.е. последовательность ограничена между -1 и 2.
+\end{itemize}
+
+\end{document}
+

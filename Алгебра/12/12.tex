@@ -1,0 +1,191 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{НОК}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{НОД}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% arg
+\DeclareMathOperator\Arg{Arg}
+
+% ker
+\DeclareMathOperator\Ker{Ker}
+
+\begin{document}
+\maketitle
+
+\textbf{1.1.} Определитель диагональной матрицы равен произведению элементов на диагонали, поэтому определители матриц в \(H\) ненулевые, т.е. \(H\subseteq \text{GL}_n(\mathbb{R})\).\\
+Произведение диагональных матриц диагонально и состоит из произведений соответсвующих элементов матриц. Если все элементы ненулевые, то в произведении они тоже будут ненулевые, т.е. \(H\) - замкнуто.\\
+По тем же причинам обратная от диагональной матрицы тоже диагональна и существует, если все элементы ненулевые, а также все её элементы ненулевые, т.е. принадлежит \(H\).\\
+Итог: \(H\) - подгруппа \(\text{GL}_n(\mathbb{R})\).
+
+\parskip=15pt
+\textbf{1.2.} Сложение матриц поэлементно, поэтому любая пара равных элементов при сложении с матрицей, у которой эта пара элементов тоже равна, остаётся равна. Симметрическую матрицу определяет равенство пар элементов, поэтому это подмножество замкнутно.\\
+В обратной по сложению матрице тоже обратные берутся поэлементно, поэтому по той же причине получается симметрическая матрица.\\
+Итог: \(H\) - подгруппа \(\text{Mat}_n(\mathbb{R})\).
+
+\parskip=15pt
+\textbf{2.}\\
+\begin{tabular}{ | c | c | c | c | c | } 
+    \hline
+      & \bf{\id} & \bf{(1\ 2)(3\ 4)} & \bf{(1\ 3)(2\ 4)} & \bf{(1\ 4)(2\ 3)} \\ 
+    \hline
+    \bf{\id} & \id & (1\ 2)(3\ 4) & (1\ 3)(2\ 4) & (1\ 4)(2\ 3) \\ 
+    \hline
+    \bf{(1\ 2)(3\ 4)} & (1\ 2)(3\ 4) & \id & (1\ 4)(2\ 3) & (1\ 3)(2\ 4) \\ 
+    \hline
+    \bf{(1\ 3)(2\ 4)} & (1\ 3)(2\ 4) & (1\ 4)(2\ 3) & \id & (1\ 2)(3\ 4)\\
+    \hline
+    \bf{(1\ 4)(2\ 3)} & (1\ 4)(2\ 3) & (1\ 3)(2\ 4) & (1\ 2)(3\ 4) & \id\\
+    \hline
+\end{tabular}\\
+Группа абелева.
+
+\parskip=15pt
+\textbf{3.1.} \(|x\cdot y|^2=|x|^2|y|^2\) - это гомоморфизм.\\
+\(\forall x\in\mathbb{R}_{>0}: |\sqrt{x}|^2=\sqrt{x}^2=x\) - это эпиморфизм.\\
+
+\parskip=15pt
+\textbf{3.2.} \(|x\cdot y|+1=|x||y|+1\ne (|x| + 1)(|y| + 1)=|x||y| + |x| + |y| + 1\). Контрпример: \(|-1\cdot1|+1=2\ne(|-1|+1)(|1|+1)=4\). Не гомоморфизм.\\
+
+\parskip=15pt
+\textbf{3.3.} \(f(x + y) = 5(x + y) = 5x + 5y = f(x) + f(y)\) - это гомоморфизм.\\
+\(f(x)=y \iff x=\frac{y}{5}\) - это мономорфизм.\\
+\(f^{-1}(1)=\varnothing\) - это не эпиморфизм.\\
+
+\parskip=15pt
+\textbf{3.4.} По свойствам \(\sgn\) - это гомоморфизм.\\
+При \(n\ge 2\): \(\sgn\id = 1,\ \sgn(1\ 2)=-1\) - это эпиморфизм.\\
+При \(n\ge 3\): \(\sgn(1\ 3)=-1,\ \sgn(1\ 2)=-1\) - это не мономорфизм.\\
+При \(n=1\) это мономорфизм, но не эпиморфизм.\\
+При \(n=2\) это изоморфизм.
+
+\parskip=15pt
+\textbf{3.5.} \(f\left(\begin{pmatrix}
+    a_1 & b_1 \\
+    0 & c_1
+\end{pmatrix}\diamond\begin{pmatrix}
+    a_2 & b_2 \\
+    0 & c_2
+\end{pmatrix}\right)=f\begin{pmatrix}
+    a_1a_2 & b_1+b_2 \\
+    0 & c_1c_2
+\end{pmatrix}=\\
+(a_1a_2(c_1c_2)^2e^{b_1+b_2}, 2(b_1+b_2))=
+(a_1c_1^2e^{b_1}\cdot a_2c_2^2e^{b_2}, 2b_1 + 2b_2)=
+(a_1c_1^2e^{b_1}, 2b_1)\bowtie(a_2c_2^2e^{b_2}, 2b_2)=\\
+f\begin{pmatrix}
+    a_1 & b_1 \\
+    0 & c_1
+\end{pmatrix}\bowtie f\begin{pmatrix}
+    a_2 & b_2 \\
+    0 & c_2
+\end{pmatrix}\) - это гомоморфизм.\\
+\(\forall (x, y): f\begin{pmatrix}
+    \frac{x}{e^{\frac{y}{2}}} & \frac{y}{2}\\
+    0 & 1
+\end{pmatrix}=(\frac{x}{e^{\frac{y}{2}}}1^2e^{\frac{y}{2}}, y)=(x, y)\) - это эпиморфизм.\\
+Очевидно, не у всех матриц \(G_1\) \(c=1\), но по предыдущему суждению в прообразе каждого элемента \(G_2\) есть матрица с \(c=1\). Остальные элементы \(G_1\) тоже в прообразах неких элементов \(G_2\), следовательно, некоторые прообразы содержат более одного элемента. Следовательно, это не мономорфизм.
+
+\parskip=15pt
+\textbf{3.6.} \(f\left(\begin{pmatrix}
+    a_1 & b_1 & c_1 \\
+    \dots & \dots & \dots \\
+    \dots & \dots & \dots \\
+\end{pmatrix}\begin{pmatrix}
+    \dots & \dots & c_1' \\
+    \dots & \dots & c_2' \\
+    \dots & \dots & c_3' \\
+\end{pmatrix}\right)=f\begin{pmatrix}
+    \dots & \dots & a_1c_1'+b_1c_2'+c_1c_3' \\
+    \dots & \dots & \dots \\
+    \dots & \dots & \dots \\
+\end{pmatrix}\\=\begin{pmatrix}
+    1 & a_1c_1'+b_1c_2'+c_1c_3' \\
+    0 & 1
+\end{pmatrix}\ne\begin{pmatrix}
+    1 & c_1 \\
+    0 & 1
+\end{pmatrix}\begin{pmatrix}
+    1 & c_1' \\
+    0 & 1
+\end{pmatrix}=\begin{pmatrix}
+    1 & c_1+c_1' \\
+    0 & 1
+\end{pmatrix}\) - не гомоморфизм.
+
+\parskip=15pt
+\textbf{3.7.} \(f(xy)=axya^{-1}=axa^{-1}aya^{-1}=f(x)f(y)\) - это гомоморфизм.\\
+\(f(a^{-1}xa)=aa^{-1}xaa^{-1}=x\) - это эпиморфизм.\\
+\(f(x)=y \iff x=a^{-1}ya\) - это мономорфизм.\\
+Следовательно, это изоморфизм.\\
+
+\parskip=15pt
+\textbf{4.} Пусть \(G\) - абелева, тогда \(f(xy)=(xy)^2=xyxy=xxyy=x^2y^2=f(x)f(y)\) - это гомоморфизм.\\
+Пусть \(f(x)\) - гомоморфизм, тогда \(xy=x^{-1}x^2y^2y^{-1}=x^{-1}f(x)f(y)y^{-1}=x^{-1}f(xy)y^{-1}=x^{-1}(xy)^{-1}y^{-1}=x^{-1}xyxyy^{-1}=yx\) - группа абелева.
+
+\parskip=15pt
+\textbf{5.} Пусть \(G\) - абелева, тогда \(f(xy)=(xy)^{-1}=y^{-1}x^{-1}=x^{-1}y^{-1}=f(x)f(y)\) - это гомоморфизм.\\
+Пусть \(f(x)\) - гомоморфизм, тогда \(xy=((xy)^{-1})^{-1}=(f(xy))^{-1}=(f(x)f(y))^{-1}=(x^{-1}y^{-1})^{-1}=yx\) - группа абелева.
+
+\parskip=15pt
+\textbf{6.} В этой группе \(f(x)=x^2=e\) - гомоморфизм: \(f(xy)=e=ee=f(x)f(y)\). По суждениям номера 4, группа абелева.
+
+\parskip=15pt
+\textbf{7.} Для 3.4: \(\Ker f = A_n\) (четные перестановки)\\
+Для 3.3: \(\Ker f = \{0\}\)\\
+Для 3.1: \(\Ker f = \{z\in\mathbb{C}^*\ |\ |z|=1\}\)\\
+
+\parskip=15pt
+\textbf{8.} Пусть \(f(x)=a^{-1}x\). Тогда: \(f(xy)=a^{-1}xy=f(x)\circ f(y)=a^{-1}xaa^{-1}y=a^{-1}xy\) - 
+это гомоморфизм. \(f^{-1}(x)=ax\) - значит, это изоморфизм.
+
+\end{document}
+

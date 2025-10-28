@@ -1,0 +1,91 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+\begin{document}
+\maketitle
+
+\textbf{1.}
+\(\cos \gamma = \frac{(a, b)}{|a||b|} = \frac{8\cdot2-4\cdot2+1\cdot1}{\sqrt{8^2+4^2+1^2}\sqrt{2^2+2^2+1^2}} = \frac{9}{9\cdot3}=\frac{1}{3}\)\\
+\(\gamma = \arccos{\frac{1}{3}}\)
+
+\textbf{2.}
+Направляющим вектором биссектрисы \(xOz\) является \(\frac{\hat{x}}{|\hat{x}|}+\frac{\hat{z}}{|\hat{z}|}=\{1, 0, 0\} + \{0, 0, 1\}\)\\
+\(= \{1, 0, 1\}\)\\
+Аналогично для \(yOz\) будет \(\{0, 1, 1\}\)\\
+\(\cos \gamma = \frac{1\cdot0+0\cdot1+1\cdot1}{\sqrt{1^2+0^2+1^2}\sqrt{0^2+1^2+1^2}} = \frac{1}{2}\)\\
+\(\gamma = \frac{\pi}{3}\)
+
+\textbf{3.}
+\((p, c)=((b, c)a - (a, c)b, c)=(b, c)(a, c) - (a, c)(b, c)=0\)\\
+\((p, c)=0 \iff p\) и \(c\) ортогональны
+
+\textbf{4.}
+\(x\) коллиниарен \(a \iff x=\lambda a=\{12\lambda, -16\lambda, -15\lambda\}\)\\
+\(|x|=50=\sqrt{(12\lambda)^2+(16\lambda)^2+(15\lambda)^2}=\sqrt{625\lambda^2}=25|\lambda| \iff |\lambda|=2\)\\
+\(x\) образует острый угол с \(Oz \iff \cos\gamma > 0 \iff (x, \hat{z}) > 0 \iff -15\lambda > 0 \iff \lambda < 0 \iff \lambda = -2\)\\
+\(x = \{-24, 32, 30\}\)
+
+\textbf{5.}
+Компланарность \(\iff c=\alpha a+\beta b\)\\
+Перпендикулярность \(\iff (a, c)=(a, \alpha a+\beta b)=\alpha(a, a)+\beta(a, b)=0\)\\
+\(=81\alpha+9\beta=0 \iff \beta=-9\alpha \implies c=\alpha a-9\alpha b = \alpha(a-9b)\)\\
+\(\implies c = \alpha \{-10, 22, -8\}\)\\
+Длина \(\iff |c|=|a|=9=18\sqrt{2}|\alpha| \iff |\alpha|=\frac{\sqrt{2}}{4}\)\\
+Тупой угол \(\iff (c, b) > 0 \iff (\alpha \{-10, 22, -8\}, \{2, -2, 1\}) > 0 \iff -72\alpha > 0\)
+\(\iff \alpha < 0 \iff \alpha = -\frac{\sqrt{2}}{4}\)\\
+\(\implies c = \left\{\frac{5\sqrt{2}}{2}, -\frac{11\sqrt{2}}{2}, 2\sqrt{2}\right\}\)
+
+\textbf{6.1.}
+По определению косинуса проекция будет равна \(|a|cos\gamma\), где \(a\) - вектор, проекцию которого мы рассматриваем, \(\gamma\) - угол между векторами.\\
+\(|a|cos\gamma=\frac{(a, b)}{|b|}=\frac{-14\cdot2-2\cdot2+5\cdot1}{\sqrt{2^2+2^2+1^2}}=-9\)\\
+Вектор проекции равен \(\frac{-9b}{|b|}=\{-6, 6, -3\}\)
+
+
+\end{document}
+

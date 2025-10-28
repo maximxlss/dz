@@ -1,0 +1,123 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% dirichlet
+\DeclareMathOperator{\dirichlet}{\bf{1}_\mathbb{Q}}
+
+\begin{document}
+\maketitle
+
+\textbf{1.}
+Пусть \(\dirichlet(x)\) - функция Дирихле. Тогда пусть \(f(x)=(x-1)(x-2)(x-3)\dirichlet(x)\).\\
+В точках \(x_0\in\{1, 2, 3\}\) функция непрерывна:\\
+\((x-1)(x-2)(x-3) = 0 \implies f(x_0)=0\)\\
+\((x-1)(x-2)(x-3)\) - непрерывна, значит \(\lim_{x\to x_0}{(x-1)(x-2)(x-3)}=0\)\\
+\(\dirichlet(x)\) ограничена, следовательно, \(\lim_{x\to x_0}f(x)=0\).\\
+В остальных точках \((x-1)(x-2)(x-3)\ne0\), тогда умножение функции Дирихле на \((x-1)(x-2)(x-3)\) не изменит её разрывность (по тому же доказательству разрывности).
+
+\textbf{2.} Пусть \(\theta(x)\) - единичная ступенчатая функция.\\
+На промежутках \((-\infty;0)\) и \([0;+\infty]\) она непрерывна, а на \(\mathbb{R}\) она имеет точку разрыва в \(0\).
+
+\textbf{3.}
+Функция непрерывна на \((-\infty;0)\cup(0;2)\cup(2;+\infty)\).\\
+\(\lim_{x\to0^-}f(x)=1\ne\lim_{x\to0^+}f(x)=-1\)\\
+\(\lim_{x\to2^-}f(x)=1\ne\lim_{x\to2^+}f(x)=2\)\\
+Следовательно, точки \(0\) и \(2\) - точки разрыва первого рода.
+\\
+\includegraphics[scale=0.2]{1.png}
+
+\textbf{4.} \(y=\frac{\cos\frac{\pi x}{2}}{x^3-x^2}=\frac{\cos\frac{\pi x}{2}}{x^2(x-1)}\).\\
+Очевидно, функция непрерывна при \(x^2(x-1)\ne0\).\\
+При \(x=0\) органиченный \(\cos\frac{\pi x}{2}\) делится на бесконечно малую, предел не существует.
+Значит, это точка разрыва второго рода.\\
+При \(x=1: \lim_{x\to1}{\frac{\cos\frac{\pi x}{2}}{x^2(x-1)}}
+=\lim_{x\to0}{\frac{\cos(\frac{\pi x}{2}+\frac{\pi}{2})}{(x+1)^2x}}
+=\lim_{x\to0}{\frac{-\sin(\frac{\pi x}{2})}{(x+1)^2x}}
+=\lim_{x\to0}{\frac{-\frac{\pi}{2}\sin(\frac{\pi x}{2})}{(x+1)^2\frac{\pi x}{2}}}\\
+=-\frac{\pi}{2}\). Значит, это точка разрыва первого рода.\\
+Доопределенная функция: \(f(x)=\begin{cases}
+    y=-\frac{\pi}{2} & \text{если } x=1 \\
+    y=\frac{\cos\frac{\pi x}{2}}{x^3-x^2} & \text{иначе}
+\end{cases}\)
+\pagebreak
+
+\textbf{5.a.} \(\lim_{x\to\infty}{\frac{5x^6-1}{\sqrt{x^{12}+5x^5-1}}}
+=\lim_{x\to\infty}{\frac{\sqrt{(5x^6-1)^2}}{\sqrt{x^{12}+5x^5-1}}}\\
+=\lim_{x\to\infty}{\frac{\sqrt{25x^{12}-10x^6+1}}{\sqrt{x^{12}+5x^5-1}}}
+=\sqrt{25}=5\)
+
+\textbf{5.b.} \(\lim_{x\to\infty}(\sqrt{x^4+2x^2-1}-\sqrt{x^4-2x^2-1})
+=\lim_{x\to\infty}\frac{(x^4+2x^2-1)-(x^4-2x^2-1)}{\sqrt{x^4+2x^2-1}+\sqrt{x^4-2x^2-1}}\\
+=\lim_{x\to\infty}\frac{4x^2}{\sqrt{x^4+2x^2-1}+\sqrt{x^4-2x^2-1}}
+=\lim_{x\to\infty}\frac{4}{\sqrt{1+\frac{2}{x^2}-\frac{1}{x^4}}+\sqrt{1-\frac{2}{x^2}-\frac{1}{x^4}}}\\
+=\frac{4}{\sqrt{1}+\sqrt{1}}=2\)
+
+\textbf{5.c.} \(\lim_{x\to\infty}(\sqrt{x^2+8x+3}-\sqrt{x^2+4x+3})
+=\lim_{x\to\infty}\frac{(x^2+8x+3)-(x^2+4x+3)}{\sqrt{x^2+8x+3}+\sqrt{x^2+4x+3}}\\
+=\lim_{x\to\infty}\frac{4x}{\sqrt{x^2+8x+3}+\sqrt{x^2+4x+3}}=2\)
+
+\textbf{6.a.} Функция непрерывна везде, поэтому вертикальных асимптот нет.\\
+\(k=\lim_{x\to+\infty}{\frac{f(x)}{x}}=\lim_{x\to+\infty}{\frac{x+\sqrt{4x^2+1}}{x}}=\lim_{x\to+\infty}{(1+\sqrt{4+\frac{1}{x^2}})}=3\)\\
+\(b=\lim_{x\to+\infty}(f(x)-kx)=\lim_{x\to+\infty}(x+\sqrt{4x^2+1}-3x)=\lim_{x\to+\infty}(\sqrt{4x^2+1}-2x)\\
+=\lim_{x\to+\infty}\frac{4x^2+1-4x^2}{\sqrt{4x^2+1}+2x}=\lim_{x\to+\infty}\frac{1}{\sqrt{4x^2+1}+2x}=0\)\\
+Значит, \(y=3x\) - асимптота.\\
+\(k=\lim_{x\to-\infty}{\frac{f(x)}{x}}=\lim_{x\to-\infty}{\frac{x+\sqrt{4x^2+1}}{x}}=\lim_{x\to-\infty}{(1-\sqrt{4+\frac{1}{x^2}})}=-1\)\\
+\(b=\lim_{x\to-\infty}(f(x)-kx)=\lim_{x\to-\infty}(x+\sqrt{4x^2+1}+x)=\lim_{x\to-\infty}(\sqrt{4x^2+1}+2x)\\
+=\lim_{x\to-\infty}\frac{4x^2+1-4x^2}{\sqrt{4x^2+1}-2x}=\lim_{x\to-\infty}\frac{1}{\sqrt{4x^2+1}-2x}=0\)\\
+Значит, \(y=-x\) - асимптота.\\
+
+\textbf{6.b} Функция имеет точку разрыва на \(x=0\), но \(sin(\frac{1}{x})\) ограничен, а в этой точке \(x\) стремится к 0, поэтому там функция стремится к 0 и нет вертикальной асимптоты.\\
+\(k=\lim_{x\to+\infty}{\frac{f(x)}{x}}=\lim_{x\to+\infty}{\frac{x\sin{\frac{1}{x}}}{x}}=\lim_{x\to+\infty}{\sin{\frac{1}{x}}}=0\)\\
+\(b=\lim_{x\to+\infty}(f(x)-kx)=\lim_{x\to+\infty}{x\sin{\frac{1}{x}}}=\lim_{x\to+\infty}{\frac{\sin{\frac{1}{x}}}{\frac{1}{x}}}=1\)\\
+Аналогично для \(+\infty\).\\
+Асимптота функции - \(y=1\)
+
+
+\end{document}
+

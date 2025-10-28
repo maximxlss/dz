@@ -1,0 +1,186 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{\text{НОК}}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{\text{НОД}}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% arg
+\DeclareMathOperator\Arg{Arg}
+
+% ker
+\DeclareMathOperator\Ker{Ker}
+
+% ord
+\DeclareMathOperator\ord{ord}
+
+% Aut
+\DeclareMathOperator\Aut{Aut}
+
+\begin{document}
+\maketitle
+
+\textbf{1.1.} \(|G|=6, |H|=2, [G:H]=3\)\\
+\((1\ 3)H=\{(1\ 3),(1\ 2\ 3)\}\)\\
+\((1\ 2)H=\{(1\ 2),\id\}=H\)\\
+\((2\ 3)H=\{(2\ 3),(3\ 2\ 1)\}\)\\
+Таким образом, разбиение на левые смежные классы:\\
+\(\{\{\id,(1\ 2)\},\{(1\ 3),(1\ 2\ 3)\},\{(2\ 3),(3\ 2\ 1)\}\}\)\\
+\(H(1\ 3)=\{(1\ 3),(3\ 2\ 1)\}\)\\
+\(H(2\ 3)=\{(2\ 3),(1\ 2\ 3)\}\)\\
+Таким образом, разбиение на левые смежные классы:\\
+\(\{\{\id,(1\ 2)\},\{(1\ 3),(3\ 2\ 1)\}, \{(2\ 3),(1\ 2\ 3)\}\}\)\\
+Подгруппа не является нормальной.
+
+\parskip=15pt
+\textbf{1.2.} \(|G|=6, |H|=3, [G:H]=2\)\\
+Смежные классы: \(H\) и \(G\smallsetminus H\) (четные подстановки и нечетные подстановки), вне зависимости от стороны. Следовательно, подгруппа нормальная.\\
+
+\parskip=15pt
+\textbf{1.3.} \(H=\{\id, (1\ 2\ 3), (1\ 3\ 2)\}\)\\
+\(|G|=12, |H|=3, [G:H]=4\)\\
+Левые смежные классы:\\
+\(H, \{(1\ 2)(3\ 4), (2\ 4\ 3), (1\ 4\ 3)\},
+\{(1\ 3)(2\ 4), (1\ 4\ 2), (2\ 3\ 4)\},
+\{(1\ 4)(2\ 3), (1\ 3\ 4), (1\ 2\ 4)\}\)\\
+Правые смежные классы:\\
+\(H, \{(1\ 2)(3\ 4), (1\ 3\ 4), (2\ 3\ 4)\},
+\{(1\ 3)(2\ 4), (2\ 4\ 3), (1\ 2\ 4)\},
+\{(1\ 4)(2\ 3), (1\ 4\ 2), (1\ 4\ 3)\}\)\\
+Разбиения разные, значит, подгруппа не является нормальной.\\
+\((1\ 2)(3\ 4)H=\{(1\ 2)(3\ 4), (2\ 4\ 3), (1\ 4\ 3)\}\)
+
+\parskip=15pt
+\textbf{1.4.} \(|G|=12, |H|=4, [G:H]=3\)\\
+Левые смежные классы:\\
+\(H,\{(1\ 2\ 3), (1\ 3\ 4), (2\ 4\ 3), (1\ 4\ 2)\},
+\{(1\ 3\ 2),(2\ 3\ 4),(1\ 2\ 4),(1\ 4\ 3)\}\)\\
+Правые смежные классы:\\
+\(H,\{(1\ 2\ 3), (2\ 4\ 3), (1\ 4\ 2), (1\ 3\ 4)\},
+\{(1\ 3\ 2),(1\ 4\ 3),(2\ 3\ 4),(1\ 2\ 4)\}\)\\
+Разбиение совпадает, значит, подгруппа нормальная.
+
+\parskip=15pt
+\textbf{1.5.} \(|G|=\infty, |H|=\infty\)\\
+Левые и правые смежные классы совпадают, т.к. сложение коммутативно.\\
+Следовательно, группа нормальная.\\
+Пусть \(x\in\mathbb{Z}\), тогда можно поделить \(x\) на 5 с остатком: \(x=5d+r, 0 \le r < 5\).\\
+Это значит, что \(x\in (x\ \%\ 5)+5\mathbb{Z}\). Значит, смежные классы соотвествуют пяти возможным остаткам.\\
+\([G:H]=5\)\\
+\(2+5\mathbb{Z}=\{5k+2\ |\ k\in\mathbb{Z}\}\)\\
+
+\parskip=15pt
+\textbf{1.6.} \(|G|=\infty, |H|=\infty\)\\
+Левые и правые смежные классы совпадают, т.к. сложение коммутативно.\\
+Следовательно, группа нормальная.\\
+\(z_1+H=z_2+H \iff z_1-z_2\in\mathbb{R} \iff \text{Im}(z_1)=\text{Im}(z_2)\)\\
+Следовательно, смежные классы соответсвуют возможным \(\text{Re}(z)\), \([G:H]=\infty\).\\
+\includegraphics[scale=0.35]{image1.png}\\
+
+\parskip=15pt
+\textbf{1.7.}\(|G|=\infty, |H|=\infty\)\\
+Левые и правые смежные классы совпадают, т.к. умножение коммутативно.\\
+Следовательно, группа нормальная.\\
+\(z_1H=z_2H \iff \frac{z_1}{z_2}\in\mathbb{R}_{>0} \iff z_1=kz_2, k\in\mathbb{R}_{>0}\)\\
+Следовательно, каждый смежный класс содержит луч, начинающийся в 0 и не содержащий 0. \([G:H]=\infty\).\\
+\includegraphics[scale=0.45]{image.png}\\
+
+\parskip=15pt
+\textbf{2.1.} Пусть \(g_1=1+i, g_1'=i, g_1''=2+i, g_2=2-3i, g_2'=-1-3i, g_2''=-10-3i\)\\
+\(g_1+g_2=3-2i, g_1'+g_2'=-1-2i, g_1''+g_2''=-8-2i\)\\
+Все лежат в \(-2i+\mathbb{R}\).\\
+Пусть \(g_1=k_1(1+i), g_1'=k_1'(1+i), g_2=k_2(-\frac{1}{2}+i\frac{\sqrt{3}}{2}), g_2'=k_2'(-\frac{1}{2}+i\frac{\sqrt{3}}{2})\)\\
+\(g_1g_2=k_1(1+i)k_2(-\frac{1}{2}+i\frac{\sqrt{3}}{2})=k_1k_2(1+i)(-\frac{1}{2}+i\frac{\sqrt{3}}{2}),\\
+g_1'g_2'=k_1'(1+i)k_2'(-\frac{1}{2}+i\frac{\sqrt{3}}{2})=k_1'k_2'(1+i)(-\frac{1}{2}+i\frac{\sqrt{3}}{2})\)\\
+Оба элемента лежат в \((1+i)(-\frac{1}{2}+i\frac{\sqrt{3}}{2})\mathbb{R}_{>0}\)
+
+\parskip=15pt
+\textbf{3.} \(\{\id, (1\ 2)(3\ 4)\}\subseteq V_4\subseteq A_4\).\\
+\(\{\id, (1\ 2)(3\ 4)\}\trianglelefteq V_4\), ведь \(V_4\) - абелева.\\
+\(V_4\trianglelefteq A_4\) по заданию 1.5.\\
+Однако, \((1\ 2\ 3)\{\id, (1\ 2)(3\ 4)\}=\{(1\ 2\ 3),(1\ 3\ 4)\}\ne\{\id, (1\ 2)(3\ 4)\}(1\ 2\ 3)=\{(1\ 2\ 3),(2\ 4\ 3)\}\), поэтому \(\{(1\ 2\ 3),(2\ 4\ 3)\}\ \cancel{\trianglelefteq}\ A_4\).
+
+\parskip=15pt
+\textbf{4.} \(ghg^{-1}=\begin{pmatrix}
+    a & \dots \\
+    0 & b
+\end{pmatrix}\begin{pmatrix}
+    1 & \dots \\
+    0 & 1
+\end{pmatrix}\begin{pmatrix}
+    \frac{1}{a} & \dots \\
+    0 & \frac{1}{b}
+\end{pmatrix}=\begin{pmatrix}
+    a & \dots \\
+    0 & b
+\end{pmatrix}\begin{pmatrix}
+    \frac{1}{a} & \dots \\
+    0 & \frac{1}{b}
+\end{pmatrix}=\begin{pmatrix}
+    1 & \dots \\
+    0 & 1
+\end{pmatrix}\in H\)\\
+
+\parskip=15pt
+\textbf{5.} Пусть \(a\in A, b\in B\). \(B\trianglelefteq G\implies aba^{-1}\in B\). Пусть \(b'=aba^{-1}\). Тогда \(ab=b'a\).\\
+\(A\trianglelefteq G\implies bab^{-1}\in A\). Пусть \(a'=b^{-1}ab\). Тогда \(a'=b^{-1}b'a \iff a'a^{-1}=b^{-1}b'\). Левая сторона, очевидно, лежит в \(B\), а правая - в \(A\). Следовательно, \(a'a^{-1}=b^{-1}b'\in A\cap B\), значит, это \(e\).\\
+\(a^{-1}a'=e \iff a'=a \iff b^{-1}ab=a \iff ab=ba\).
+
+\parskip=15pt
+\textbf{6.} Группа абелева, поэтому подгруппа нормальная. Выпишу все смежные классы:\\
+\(H=\{(0, 0), (1, 2), (2, 0), (3, 2)\}\\
+H+(0, 1)=\{(0, 1), (1, 3), (2, 1), (3, 3)\}\\
+H+(0, 2)=\{(0, 2), (1, 0), (2, 2), (3, 0)\}\\
+H+(0, 3)=\{(0, 3), (1, 1), (2, 3), (3, 1)\}\)\\
+Выбранные представители смежных классов ведут себя, как элементы \(\mathbb{Z}_4\), значит \(\mathbb{Z}_4\times\mathbb{Z}_4\slash\left<(1, 2)\right> \simeq \mathbb{Z}_4\).\\
+Изоморфизм: \(H+(0, n)\mapsto n\)
+
+\end{document}
+

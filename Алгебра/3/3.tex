@@ -1,0 +1,198 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}Алгебра, ДЗ на 25.09}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+\geometry{bottom=3cm}
+
+\begin{document}
+\maketitle
+
+\textbf{1.}
+\[
+\begin{cases}
+    \lambda x_1 + x_2 + x_3 = 1 \\
+    x_1 + \lambda x_2 + x_3 = 1 \\
+    x_1 + x_2 + \lambda x_3 = 1 \\
+\end{cases}
+\stackrel{\substack{\lambda\ne 1\\\lambda\ne -2\\\text{Метод Гаусса}}}{\iff}
+\begin{cases}
+    x_1 = \frac{1}{\lambda+2} \\
+    x_2 = \frac{1}{\lambda+2} \\
+    x_3 = \frac{1}{\lambda+2} \\
+\end{cases}
+\]
+Если \(\lambda=1\), то решений бесконечно много формы \(x_3=1-x_2-x_3\).\\
+Если \(\lambda=-2\), то решений нет.
+Иначе, \(    x_1 = \frac{1}{\lambda+2},
+x_2 = \frac{1}{\lambda+2},
+x_3 = \frac{1}{\lambda+2}\).\\\\
+\textbf{2.}
+\begin{itemize}
+    \item[2.1.] \(\stackrel{+3}{4},\stackrel{+1}{2},\stackrel{+3}{6},\stackrel{+1}{3},\stackrel{+1}{5},\stackrel{+0}{1}\) - 9 инверсий, нечетная перестановка - \(\sgn=-1\).
+    \item[2.2.] Очевидно, что в половинах перестановки, где элементы идут по порядку, между собой числа не образуют инверсий.\\
+    Нетрудно заметить, что каждое число в левой части перестановки \(2, 4, \dots, 2n\) образует инверсии с числами
+    правой части, а именно, число \(x\) образует инверсии со всеми нечетными числами \(<x\), т.е. \(\frac{n}{2}\) инверсий.
+    В сумме получается \(1+2+\dots+n=\frac{n(n+1)}{2}\) инверсий. Четность зависит от \(n\): \(\sgn=(-1)^{\frac{n(n+1)}{2}}\).
+\end{itemize}
+
+\textbf{3.}
+\begin{itemize}
+    \item[3.1.] \(\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+        5 & 8 & 9 & 2 & 1 & 4 & 3 & 6 & 7
+    \end{pmatrix}=(1\ 5)(2\ 8\ 6\ 4)(3\ 9\ 7)\)\\
+    \((1\ 5\ 3)(2\ 4)=\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 \\
+        5 & 4 & 1 & 2 & 3
+    \end{pmatrix}\)
+    \item[3.2.]\(\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        1 & 3 & 6 & 4 & 2 & 5 & 7
+    \end{pmatrix}=(1)(2\ 3\ 6\ 5)(4)(7)=(2\ 3\ 6\ 5)\)\\
+    \((1\ 4)=(1\ 4)(2)(3)(5)=\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 \\
+        4 & 2 & 3 & 1 & 5
+    \end{pmatrix}\)
+\end{itemize}
+
+\textbf{4.}\\
+\(\sigma\tau=\begin{pmatrix}
+    1 & 2 & 3 & 4 & 5 \\
+    3 & 2 & 5 & 1 & 4
+\end{pmatrix}=(1\ 3\ 5\ 4)\)\\
+\(\begin{pmatrix}
+    1 & 2 & 3 & 4 & 5 \\
+    1 & 4 & 2 & 5 & 3
+\end{pmatrix}=(2\ 4\ 5\ 3)\)\\
+
+
+\textbf{5.}\\
+\(A=(1\ 3)(2\ 5\ 4)\implies A^{\lcm(2, 3)}=A^6=\id\)\\
+\(A^{36}={A^6}^6=\id^6=\id\)\\
+\(A^{37}=A^{36}A=\id\circ A = A\)\\
+\(A^{38}=A^{36}A^2=A^2=(1\ 3)^2(2\ 5\ 4)^2=(2\ 4\ 5)\)\\
+\(A^{-1}=A^{6-1}=A^5=(1\ 3)^5(2\ 5\ 4)^5=(1\ 3)(2\ 4\ 5)\)\\
+\(A^{35}=A^{36}A^{-1}=A^{-1}=(1\ 3)(2\ 4\ 5)\)\\
+
+\textbf{6.}\\
+\(\sigma=(1\ 8\ 2\ 10)(3\ 6\ 9\ 11\ 4\ 7)\implies \sigma^{\lcm(4, 6)}=\sigma^{12}=\id\)\\
+\(\sigma^{36}=\id\)\\
+\(\sigma^{37}=A\)\\
+\(\sigma^{5}=(1\ 8\ 2\ 10)(3\ 7\ 4\ 11\ 9\ 6)\)\\
+
+\textbf{7.}
+\begin{itemize}
+    \item[7.1.] \begin{align*}
+        \sigma^2X\tau\rho&=\sigma^2\tau \\
+        \sigma^{-2}\sigma^2X\tau\rho&=\sigma^{-2}\sigma^2\tau \\
+        X\tau\rho&=\tau \\
+        X\tau\rho\rho^{-1}&=\tau\rho^{-1} \\
+        X\tau\tau^{-1}&=\tau\rho^{-1}\tau^{-1} \\
+        X&=\tau\rho^{-1}\tau^{-1}
+    \end{align*}
+\item[7.2.]\[
+        \begin{pmatrix}
+            1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+            7 & 3 & 2 & 1 & 6 & 5 & 4
+        \end{pmatrix} X \begin{pmatrix}
+            1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+            3 & 1 & 2 & 7 & 4 & 5 & 6
+        \end{pmatrix} = \begin{pmatrix}
+            1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+            5 & 1 & 3 & 6 & 4 & 7 & 2
+        \end{pmatrix}
+    \]\[
+    X \begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        3 & 1 & 2 & 7 & 4 & 5 & 6
+    \end{pmatrix} =
+    \begin{pmatrix}
+        7 & 3 & 2 & 1 & 6 & 5 & 4 \\
+        1 & 2 & 3 & 4 & 5 & 6 & 7
+    \end{pmatrix}
+    \begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        5 & 1 & 3 & 6 & 4 & 7 & 2
+    \end{pmatrix}
+    \]
+    \[
+    X \begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        3 & 1 & 2 & 7 & 4 & 5 & 6
+    \end{pmatrix} =
+    \begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        6 & 4 & 2 & 5 & 7 & 1 & 3
+    \end{pmatrix}
+    \]
+    \[
+    X =
+    \begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        6 & 4 & 2 & 5 & 7 & 1 & 3
+    \end{pmatrix}
+    \begin{pmatrix}
+        3 & 1 & 2 & 7 & 4 & 5 & 6 \\
+        1 & 2 & 3 & 4 & 5 & 6 & 7
+    \end{pmatrix}
+    \]
+    \[
+    X =
+    \begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        4 & 2 & 6 & 7 & 1 & 3 & 5
+    \end{pmatrix}
+    \]
+    \item[7.3.] Пусть \(X\) можно представить в виде произведения нескольких независимых циклов - \(X=x_1x_2\dots x_n\). Тогда \(X^2=x_1^2x_2^2\dots x_n^2\), а \(x_1^2,x_2^2,\dots,x_n^2\) также независимые. Тогда \(X^2\) тоже состоит из хотя бы \(n\) независимых циклов. Но \(X^2=(1\ 2\ 3\ 4\ 5)\) составляет один цикл, значит в \(X\) тоже один цикл.\\
+    Пусть \(X=(1\ a_2\ a_3\ a_4\ a_5)\). \(X^2(1)=a_3=2,\ X^2(2)=a_5=3,\ X^2(3)=a_2=4,\ X^2(4)=a_4=5\implies X=(1\ 4\ 2\ 5\ 2)\).
+    \pagebreak
+    \item[7.4.] В \(X\) могут быть циклы длины 1, 2, 4. Таким образом, подходит подстановка \(\id\), \(\frac{5!}{2!3!}=10\) возможных транспозиций, \(\frac{5!}{2!2!1!}=30\) пар независимых транспозиций и \(\frac{5!}{4!1!}3!=30\) циклов длины 4.\\
+    Ответ: 71.
+\end{itemize}
+
+\textbf{8.} Представим двустрочную запись \(\id\) и применим транспозиции. \(a_m\) поменяется с \(a_{m-1}\), \(a_{m-1}\) с \(a_{m-2}\) и т.д. до \(a_1\) (\(a_1\mapsto a_m\)).\\
+Любое иное \(a_i\) поменяется с \(a_{i+1}\) и более не сдвинется (\(a_{i+1}\mapsto a_i\)). Таким образом, \(a_m\mapsto a_{m-1},\ a_{m-1}\mapsto a_{m-2},\ \dots,\ a_2\mapsto a_1,\ a_1\mapsto a_m\ \implies (a_m\ a_{m-1}\ \dots\ a_1)\).\\
+Каждая транспозиция меняет знак перестановки. Значит, знак этой \((-1)^m\), как и любого цикла, так как любой цикл длины \(m\) представляется в виде \((a_m\ a_{m-1}\ \dots\ a_1)\).
+
+
+\end{document}
+

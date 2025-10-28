@@ -1,0 +1,101 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{\text{НОК}}
+
+% define gcd
+\let\gcd\relax
+\DeclareMathOperator{\gcd}{\text{НОД}}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% arg
+\DeclareMathOperator\Arg{Arg}
+
+% ker
+\DeclareMathOperator\Ker{Ker}
+
+% ord
+\DeclareMathOperator\ord{ord}
+
+% Aut
+\DeclareMathOperator\Aut{Aut}
+
+\begin{document}
+\maketitle
+
+\textbf{1.а)} \(\{(0, x)\ |\ x\in\mathbb{R}\}\)
+
+\parskip=15pt
+\textbf{1.б)} \(\{(x, 0)\ |\ x\in\mathbb{R}\}\)
+
+\parskip=15pt
+\textbf{2.а)} Пусть \(r\in R[R^{-1}[X]]\), тогда \(\exists y\in R^{-1}[X](yRr)\). Для этого \(y\): \(\exists z\in X(zR^{-1}y) \implies \exists z\in X(yRz)\).
+Но из функциональности \(R\) следует, что \(yRr\land yRz\implies r=z \implies r\in X\)
+
+\parskip=15pt
+\textbf{2.б)} Пусть \(R=\varnothing\), а \(X=\{0\}\), тогда \(0\in X\), но \(R^{-1}[X]=\varnothing\) и \(R[R^{-1}[X]]=\varnothing\).
+
+\parskip=15pt
+\textbf{3.} Пусть \((f\cup g)(x)=y\), тогда \(f(x)=y\) или \(g(x)=y\). Если \(f(x)=y\), то по функциональности \(g\ \exists g(x)\), но тогда \((f\cup g)(x)=g(x)\), а значит \(f(x)=g(x)=y\). Иначе, аналогично \(g(x)=y\implies f(x)=y\). Значит, \(f=g\).
+
+\parskip=15pt
+\textbf{4.} Предположим, \(f(x_1)=f(x_2)\). Тогда \(g(f(x_1))=g(f(x_2))\), вместе с чем из инъективности \(g\circ f\) следует, что \(x_1=x_2\).
+
+\parskip=15pt
+\textbf{5.} Доказательство импликации вправо: предположим, что \(f\) инъективна. Пусть \(C\) - любое множество, \(g, h\) - любые функции \(C\to A\). Предположим, \(f\circ g=f\circ h \iff \forall x\in C f(g(x))=f(h(x))\). Из этого и инъективности \(f\) следует, что \(g(x)=h(x)\). Значит, \(g=h\).\\
+Доказательтво импликации влево: предположим, что правая часть верна, но \(f\) - не инъективна: \(\exists x_1, x_2\in A: x_1\ne x_2\land f(x_1)=f(x_2)\). Пусть \(C=\{0\}, g=\{(0, x_1)\}, h=\{(0, x_2)\}\), тогда \(f\circ g=f\circ h=\{(0, f(x_1))\}\implies g=h\) - противоречие.
+
+\parskip=15pt
+\textbf{6.а)} \(\{(0, 0), (1, 1), (2, 2)\}\)
+
+\parskip=15pt
+\textbf{6.б)} \(\{(x, x)\ |\ x\in\mathbb{Q}\}\)
+
+\parskip=15pt
+\textbf{6.в)} \(\{x + y\ |\ (x, y)\in\mathbb{R}\times\mathbb{Q}\}\)
+
+\end{document}

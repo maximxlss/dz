@@ -1,0 +1,149 @@
+\documentclass[12pt]{extarticle}
+
+\title{\vspace{-4.0cm}-}
+\author{Кузнецов Максим (БПИ242)}
+\date{\today}
+
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{mathtools}
+\usepackage[makeroom]{cancel}
+\usepackage{xcolor}
+
+% \begin{pmatrix}[ccc|c]
+\makeatletter
+\renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
+	\hskip -\arraycolsep
+	\let\@ifnextchar\new@ifnextchar
+	\array{#1}}
+\makeatother
+
+% \eps -> varepsilon
+\newcommand{\eps}[0]{\varepsilon}
+
+% no ident on paragraph
+\setlength{\parindent}{0pt}
+
+% sgn function
+\DeclareMathOperator{\sgn}{sgn}
+
+% floor and ceil
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% redefine lim to be display style
+\NewCommandCopy{\originallim}{\lim}
+\renewcommand{\lim}[0]{\displaystyle\originallim}
+
+% define lcm
+\DeclareMathOperator{\lcm}{lcm}
+
+% define id
+\newcommand{\id}[0]{\text{id}}
+
+% abs and norm
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% lowlim and uplim
+\DeclareMathOperator*\lowlim{\underline{lim}}
+\DeclareMathOperator*\uplim{\overline{lim}}
+
+\begin{document}
+\maketitle
+
+\textbf{1.a.}\\
+\(x_n=1-\frac{1}{2!}+\frac{1}{3!}-\dots+\frac{(-1)^{n-1}}{n!}\).\\
+Пусть \(k > n\), тогда \(x_k - x_n = \frac{(-1)^{n}}{(n+1)!}+\frac{(-1)^{n+1}}{(n+2)!}+\dots+\frac{(-1)^{k-1}}{k!}\).\\
+Пусть задан \(\eps > 0\), тогда \(|x_k - x_n| \le x_k - x_n\\
+\le \frac{(-1)^{n}}{(n+1)!}+\frac{(-1)^{n+1}}{(n+2)!}+\dots+\frac{(-1)^{k-1}}{k!}\\
+\le \frac{1}{(n+1)!}+\frac{1}{(n+2)!}+\dots+\frac{1}{k!}\\
+\le \frac{1}{(n+1)!}(1+\frac{1}{(n+2)}+\frac{1}{(n+2)(n+3)}+\dots+\frac{1}{(n+2)(n+3)\dots k})\\
+\le \frac{1}{(n+1)!}(1+\frac{1}{n}+\frac{1}{n^2}+\dots+\frac{1}{n^k})\\
+\le \frac{1}{(n+1)!}\sum_{i=0}^\infty{\left(\frac{1}{n}\right)^{i}}\\
+\le \frac{1}{(n+1)!}\cdot\frac{1}{1-\frac{1}{n}} \text{ при } n > 1\\
+\le \frac{1}{(n+1)!}\cdot\frac{n}{n-1}\\
+\le \frac{1}{(n+1)!}\cdot2 < \eps \impliedby \begin{cases}
+    (n+1)! > \frac{2}{\eps}\\
+    n > 1
+\end{cases} \impliedby n > \max\{\frac{2}{\eps}, 2\}\)\\
+Значит, \(\forall \eps > 0\ \forall n > \max\{\frac{2}{\eps}, 2\}\ \forall m > n, k > n: |x_m - x_k| < \eps\).\\
+Т.е. последовательность фундаментальна, т.е. по критерию Коши она сходится.
+
+\textbf{1.b.}\\
+Пусть \(k > n\), тогда \(x_k-x_n = a_nq^n+a_{n+1}a^{n+1}+\dots+a_mq^m\).
+Пусть задан \(\eps > 0\), тогда \(|x_k-x_n|\le x_k-x_n\\
+\le a_nq^n+a_{n+1}a^{n+1}+\dots+a_mq^m\\
+\le Cq^n+Cq^{n+1}+\dots+Cq^m\\
+\le Cq^n(1+q+q^2+\dots+q^m)\\
+\le Cq^n\sum_{i=0}^\infty{q^i}\\
+\le Cq^n\frac{1}{1-q} < \eps \impliedby q^n < \frac{1-q}{C}\eps \impliedby n > \log_q(\frac{1-q}{C}\eps)\\\)
+Значит, \(\forall \eps > 0\ \forall n > \log_q(\frac{1-q}{C}\eps)\ \forall m > n, k > n: |x_m - x_k| < \eps\).\\
+Т.е. последовательность фундаментальна, т.е. по критерию Коши она сходится.
+
+\textbf{1.c.}\\
+Пусть последовательность сходится т.е. фундаментальна 
+и в определении фундаментальности \(\eps = \frac{1}{4}\). Тогда
+\(\exists n: \forall m > n, k > n: |x_k - x_m| < \frac{1}{4}\). Пусть \(m\) - некое четное число \(> n:\) \(|x_m - x_{m+1}| \\
+= \abs{\frac{m\cos\pi m - 1}{2m}-\frac{m\cos\pi (m+1) - 1}{2m+2}}
+=\abs{\frac{m - 1}{2m}-\frac{-m - 1}{2m+2}}
+=\abs{\frac{m - 1}{2m}+\frac{m + 1}{2m+2}}\\
+=\abs{\frac{m - 1}{2m}+\frac{m + 1}{2m+2}}=\frac{m - 1}{2m}+\frac{m + 1}{2m+2} \ge \frac{m}{2m+2m} \ge \frac{1}{4}\) - противоречие.\\
+Значит, последовательность не сходится.
+
+\textbf{1.d.}\\
+Пусть последовательность сходится т.е. фундаментальна 
+и в определении фундаментальности \(\eps = 2\). Тогда
+\(\exists n: \forall m > n, k > n: |x_k - x_m| < 2\). Пусть \(m\) - некое четное число \(> n\): \(|x_m - x_{m + 1}|\\
+= \abs{(-1)^n\left(1+\frac{1}{n}\right)^n-(-1)^{n+1}\left(1+\frac{1}{n+1}\right)^{n+1}}\\
+= \abs{\left(1+\frac{1}{n}\right)^n+\left(1+\frac{1}{n+1}\right)^{n+1}}\\
+= \left(1+\frac{1}{n}\right)^n+\left(1+\frac{1}{n+1}\right)^{n+1} \ge 1 + 1 \ge 2\) - противоречие.\\
+Значит, последовательность не сходится.
+
+\textbf{2.}\\
+Пусть существует два различных частичных предела, т.е. \(x_{a_n}, x_{b_n}\) подпоследовательности \(x_n\), причем \(\lim_{n\to\infty}{x_{a_n}}=A,\lim_{n\to\infty}{x_{a_n}}=B, |A-B| > 0\).\\
+Пусть \(\forall n > N_a(\eps): |x_{a_n}-A|<\eps\) и \(\forall n > N_b(\eps): |x_{b_n}-B|<\eps\), которые существуют для \(\eps > 0\) по определению предела.\\
+\(\forall n > \max\{N_a(\frac{|A-B|}{2}), N_b(\frac{|A-B|}{2})\}: |x_{a_n}-A|<\frac{|A-B|}{2} \land |x_{b_n}-B|<\frac{|A-B|}{2}\). Б.о.о. пусть \(a_n \ge b_n\). Существует \(b_k \ge a_n \ge b_n\), причем \(|x_{b_k}-B|<\frac{|A-B|}{2}\). Из-за монотонности последовательности, раз \(b_k \ge a_n \ge b_n\), то \(x_{a_n}\) лежит между \(x_{b_k}\) и \(x_{b_n}\), а значит \(|x_{a_n}-B|<\frac{|A-B|}{2}\). \\
+\(\implies |x_{a_n}-A| + |x_{a_n}-B| < |A-B| \implies |A-x_{a_n}| + |x_{a_n}-B| < |A-B|\)\\
+\(\implies |A-x_{a_n} + x_{a_n}-B| < |A-B| \implies |A-B| < |A-B|\) - противоречие.\\
+Значит, двух разных пределов быть не может.
+
+\textbf{3.}\\
+Пусть \(\{x_k\}=\{0, 1, 1, 1, \dots\}\) (предел, очевидно, 1).\\
+Пусть \(\{y_k\}=\{0, 1, 0, 1, \dots\}\) (предел, очевидно, не существует).\\
+\(y_k=\begin{cases}
+    x_0 & k\text{ - нечетное,}\\
+    x_1 & \text{иначе.}
+\end{cases}\).\\
+В соответствии с данным примером не следует.
+
+\textbf{4.a.}\\
+\(x_{a_n}\) - произвольная подпоследовательность.\\
+Если любое \(a_n\equiv 0 \pmod{4} : x_{a_n} = n,\ \lim_{n\to\infty}{x_{a_n}}=+\infty\).\\
+Если любое \(a_n\equiv 1 \pmod{2} : x_{a_n}=0,\ \lim_{n\to\infty}{x_{a_n}}=0\).\\
+Если любое \(a_n\equiv 2 \pmod{4} : x_{a_n}=-n,\ \lim_{n\to\infty}{x_{a_n}}=-\infty\).\\
+Если после любого номера можно найти пару членов, удовлетворяющих разным правилам из перечисленных, то предела быть не может, т.к. (легко проверить) между членами любой такой пары расстояние \(\ge 1\).\\
+Иначе, подпоследовательность имеет предел, соответствующий тому правилу, которому удовлетворяет бесконечное число членов (все после некоего номера).\\
+\(\lowlim_{n\to\infty}{x_n}=-\infty,\ \uplim_{n\to\infty}{x_n}=+\infty\).
+
+\textbf{4.b}\\
+\(x_{a_n}\) - произвольная подпоследовательность.\\
+Если любое \(a_n\equiv 0 \pmod{2}: x_{a_n}=\frac{n+1}{n},\ \lim_{n\to\infty}{x_{a_n}}=1\).\\
+Если любое \(a_n\equiv 1 \pmod{2}: x_{a_n}=\frac{-2n^2+n+1}{n},\ \lim_{n\to\infty}{x_{a_n}}=-\infty\).\\
+Если после любого номера можно найти пару членов, удовлетворяющих разным правилам из перечисленных, то предела быть не может, т.к. (легко проверить) между членами любой такой пары расстояние \(\frac{2n^2}{n}=2n\ge 1\).\\
+Иначе, подпоследовательность имеет предел, соответствующий тому правилу, которому удовлетворяет бесконечное число членов (все после некоего номера).\\
+\(\lowlim_{n\to\infty}{x_n}=-\infty,\ \uplim_{n\to\infty}{x_n}=1\).
+
+\textbf{4.c}\\
+Найдем подпоследовательность с пределом \(0 \le A \le 1\).\\
+Для этого выберем элементы \(\{x_{a_n}\}=\{1, \frac{\min\{\max\{1, \floor{10A}\}, 9\}}{10}, \frac{\min\{\max\{1, \floor{100A}\}, 99\}}{100}, \dots,\\\frac{\min\{\max\{1, \floor{10^nA}\}, 10 ^n - 1\}}{10^n}, \dots\}\).\\
+Тогда \(0\le A-x_{a_n}\le\frac{1}{10^n}\), т.е. \(\lim_{n\to\infty}{A-x_{a_n}}=A-\lim_{n\to\infty}{x_{a_n}}=0 \implies \lim_{n\to\infty}{x_{a_n}}=A\).\\
+Следовательно, у изначальной последовательности среди частичных пределов есть все числа из \([0; 1]\).\\
+Т.к. все элементы последовательности сами лежат в этом отрезке, предела вне этого отрезка быть не может (любая точка вне отрезка лежит дальше, чем на неком ненулевом расстоянии от всех элементов последовательности).\\
+Значит, частичные пределы этой последовательности в точности являются отрезком \([0;1]\).\\
+\(\lowlim_{n\to\infty}{x_n}=0,\ \uplim_{n\to\infty}{x_n}=1\).
+
+\end{document}
+
